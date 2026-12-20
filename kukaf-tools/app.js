@@ -8,19 +8,66 @@
 
   const STORAGE_KEY = "kukaf_dairy_toolkit_v1";
 
-  const CONV_FACTORS = {
-    in_cm:  { factor: 2.54,  from: "in",  to: "cm",  label: "Inches → cm" },
-    cm_in:  { factor: 0.394, from: "cm",  to: "in",  label: "cm → Inches" },
-    ft_m:   { factor: 0.305, from: "ft",  to: "m",   label: "Feet → m" },
-    m_ft:   { factor: 3.28,  from: "m",   to: "ft",  label: "m → Feet" },
-    oz_g:   { factor: 28.35, from: "oz",  to: "g",   label: "Ounces → g" },
-    g_oz:   { factor: 0.035, from: "g",   to: "oz",  label: "g → Ounces" },
-    lb_g:   { factor: 454,   from: "lb",  to: "g",   label: "Pounds → g" },
-    g_lb:   { factor: 0.002, from: "g",   to: "lb",  label: "g → Pounds" },
-    lb_kg:  { factor: 0.454, from: "lb",  to: "kg",  label: "Pounds → kg" },
-    kg_lb:  { factor: 2.21,  from: "kg",  to: "lb",  label: "kg → Pounds" },
-    gal_l:  { factor: 3.79,  from: "gal", to: "L",   label: "Gallons → Liters" },
-    l_gal:  { factor: 0.264, from: "L",   to: "gal", label: "Liters → Gallons" }
+  const GCONV_DATA = {
+    length: {
+      name: "length",
+      defaultLeft: "m",
+      defaultRight: "cm",
+      baseUnit: "m",
+      units: {
+        m:  { label: "Metre (m)",      toBase: 1 },
+        cm: { label: "Centimetre (cm)", toBase: 0.01 },
+        mm: { label: "Millimetre (mm)", toBase: 0.001 },
+        km: { label: "Kilometre (km)",  toBase: 1000 },
+        in: { label: "Inch (in)",       toBase: 0.0254 },
+        ft: { label: "Foot (ft)",       toBase: 0.3048 }
+      }
+    },
+    weight: {
+      name: "mass",
+      defaultLeft: "kg",
+      defaultRight: "lb",
+      baseUnit: "kg",
+      units: {
+        kg: { label: "Kilogram (kg)", toBase: 1 },
+        g:  { label: "Gram (g)",      toBase: 0.001 },
+        t:  { label: "Metric tonne (t)", toBase: 1000 },
+        lb: { label: "Pound (lb)",    toBase: 0.45359237 },
+        oz: { label: "Ounce (oz)",    toBase: 0.028349523125 }
+      }
+    },
+    volume: {
+      name: "volume",
+      defaultLeft: "L",
+      defaultRight: "gal",
+      baseUnit: "L",
+      units: {
+        L:   { label: "Litre (L)",         toBase: 1 },
+        mL:  { label: "Millilitre (mL)",   toBase: 0.001 },
+        m3:  { label: "Cubic metre (m³)",  toBase: 1000 },
+        gal: { label: "US gallon (gal)",   toBase: 3.785411784 }
+      }
+    },
+    temperature: {
+      name: "temperature",
+      defaultLeft: "C",
+      defaultRight: "F",
+      units: {
+        C: { label: "Celsius (°C)" },
+        F: { label: "Fahrenheit (°F)" },
+        K: { label: "Kelvin (K)" }
+      }
+    }
+  };
+
+  // Exact barn reference factor display overrides for quick-match formula text
+  const EXACT_FACTORS = {
+    "in_cm": 2.54, "cm_in": 0.394,
+    "ft_m": 0.305, "m_ft": 3.28,
+    "oz_g": 28.35, "g_oz": 0.035,
+    "lb_g": 454,   "g_lb": 0.002,
+    "lb_kg": 0.454, "kg_lb": 2.21,
+    "gal_l": 3.79, "l_gal": 0.264
   };
 
   const PSPS_DEFAULTS = {
@@ -132,22 +179,108 @@
     });
   }
 
-  /* -------------------- Module 1: Conversions -------------------- */
-  function calcConversions() {
-    const pairKey = $("conv-pair").value;
-    const val = num("conv-value");
-    const cfg = CONV_FACTORS[pairKey];
-    if (!cfg || !Number.isFinite(val) || val < 0) {
-      setText("conv-out-value", "--");
-      setText("conv-out-formula", "Enter a non-negative number.");
+  /* -------------------- Module 1: Google-Style Unit Converter -------------------- */
+  let gconvLastSide = "left";
+
+  function populateGconvUnits(catKey, preferredLeft, preferredRight) {
+    const cat = GCONV_DATA[catKey];
+    const leftSel = $("gconv-left-unit");
+    const rightSel = $("gconv-right-unit");
+    if (!cat || !leftSel || !rightSel) return;
+
+    const opts = Object.entries(cat.units)
+      .map(([k, u]) => `<option value="${k}">${u.label}</option>`)
+      .join("");
+    leftSel.innerHTML = opts;
+    rightSel.innerHTML = opts;
+
+    leftSel.value = preferredLeft && cat.units[preferredLeft] ? preferredLeft : cat.defaultLeft;
+    rightSel.value = preferredRight && cat.units[preferredRight] ? preferredRight : cat.defaultRight;
+  }
+
+  function cleanNum(v) {
+    if (!Number.isFinite(v)) return "";
+    if (Math.abs(v) >= 100000 || (Math.abs(v) > 0 && Math.abs(v) < 0.0001)) {
+      return Number(v.toPrecision(6)).toString();
+    }
+    return parseFloat(v.toFixed(6)).toString();
+  }
+
+  function convertTemp(val, from, to) {
+    if (from === to) return val;
+    let c = val;
+    if (from === "F") c = (val - 32) * (5 / 9);
+    else if (from === "K") c = val - 273.15;
+    if (to === "C") return c;
+    if (to === "F") return c * (9 / 5) + 32;
+    return c + 273.15;
+  }
+
+  function getFormulaText(catKey, from, to) {
+    const cat = GCONV_DATA[catKey];
+    if (from === to) return `same unit (${from} = ${to})`;
+    if (catKey === "temperature") {
+      if (from === "C" && to === "F") return "(°C × 9/5) + 32 = °F";
+      if (from === "F" && to === "C") return "(°F − 32) × 5/9 = °C";
+      if (from === "C" && to === "K") return "°C + 273.15 = K";
+      if (from === "K" && to === "C") return "K − 273.15 = °C";
+      if (from === "F" && to === "K") return "(°F − 32) × 5/9 + 273.15 = K";
+      return "(K − 273.15) × 9/5 + 32 = °F";
+    }
+    const pairKey = `${from.toLowerCase()}_${to.toLowerCase()}`;
+    const ratio = EXACT_FACTORS[pairKey] !== undefined
+      ? EXACT_FACTORS[pairKey]
+      : cat.units[from].toBase / cat.units[to].toBase;
+    if (ratio >= 1) {
+      return `multiply the ${cat.name} value by ${cleanNum(ratio)}`;
+    }
+    const inv = 1 / ratio;
+    if (EXACT_FACTORS[pairKey] !== undefined) {
+      return `multiply the ${cat.name} value by ${cleanNum(ratio)}`;
+    }
+    return `divide the ${cat.name} value by ${cleanNum(inv)}`;
+  }
+
+  function calcConversions(sourceSide) {
+    if (sourceSide) gconvLastSide = sourceSide;
+    const catKey = $("gconv-category")?.value || "length";
+    const cat = GCONV_DATA[catKey];
+    const leftSel = $("gconv-left-unit");
+    const rightSel = $("gconv-right-unit");
+    const leftEl = $("gconv-left-val");
+    const rightEl = $("gconv-right-val");
+    if (!cat || !leftSel || !rightSel || !leftEl || !rightEl) return;
+
+    const fromUnit = gconvLastSide === "right" ? rightSel.value : leftSel.value;
+    const toUnit = gconvLastSide === "right" ? leftSel.value : rightSel.value;
+    const rawVal = parseFloat(gconvLastSide === "right" ? rightEl.value : leftEl.value);
+
+    setText("gconv-formula-text", getFormulaText(catKey, leftSel.value, rightSel.value));
+
+    if (!Number.isFinite(rawVal)) {
+      if (gconvLastSide === "right") leftEl.value = "";
+      else rightEl.value = "";
       return;
     }
-    const res = val * cfg.factor;
-    const decimals = cfg.factor < 0.01 ? 3 : 2;
-    setText("conv-out-label", `Result (${cfg.to})`);
-    setText("conv-out-value", `${res.toFixed(decimals)} ${cfg.to}`);
-    setText("conv-out-formula", `${val} ${cfg.from} × ${cfg.factor} = ${res.toFixed(decimals)} ${cfg.to}`);
-    setText("summary-converter", `Kukaf Conversion: ${val} ${cfg.from} = ${res.toFixed(decimals)} ${cfg.to} (${cfg.label})`);
+
+    let result;
+    if (catKey === "temperature") {
+      result = convertTemp(rawVal, fromUnit, toUnit);
+    } else {
+      const pairKey = `${fromUnit.toLowerCase()}_${toUnit.toLowerCase()}`;
+      const factor = EXACT_FACTORS[pairKey] !== undefined
+        ? EXACT_FACTORS[pairKey]
+        : cat.units[fromUnit].toBase / cat.units[toUnit].toBase;
+      result = rawVal * factor;
+    }
+
+    if (gconvLastSide === "right") leftEl.value = cleanNum(result);
+    else rightEl.value = cleanNum(result);
+
+    setText(
+      "summary-converter",
+      `Kukaf Unit Converter: ${leftEl.value} ${leftSel.value} = ${rightEl.value} ${rightSel.value} (Formula: ${getFormulaText(catKey, leftSel.value, rightSel.value)})`
+    );
   }
 
   /* -------------------- Module 2: Milk & Feed Efficiency -------------------- */
@@ -684,6 +817,14 @@
 
     // Restore persisted values
     const saved = loadState();
+    const savedCat = saved.fields && saved.fields["gconv-category"] ? saved.fields["gconv-category"] : "length";
+    if ($("gconv-category")) $("gconv-category").value = savedCat;
+    populateGconvUnits(
+      savedCat,
+      saved.fields && saved.fields["gconv-left-unit"],
+      saved.fields && saved.fields["gconv-right-unit"]
+    );
+
     if (saved.fields) {
       Object.entries(saved.fields).forEach(([id, val]) => {
         const el = $(id);
@@ -694,6 +835,16 @@
       activateTab(saved.activeTab);
     }
 
+    // Category switch populates matching units & converts cleanly
+    const gconvCat = $("gconv-category");
+    if (gconvCat) {
+      gconvCat.addEventListener("change", () => {
+        populateGconvUnits(gconvCat.value);
+        calcConversions("left");
+        saveState();
+      });
+    }
+
     // Tab clicks
     document.querySelectorAll(".toolkit-tab").forEach((btn) => {
       btn.addEventListener("click", () => activateTab(btn.getAttribute("data-tab")));
@@ -701,13 +852,23 @@
 
     // Live input listeners
     document.addEventListener("input", (e) => {
-      if (e.target.matches(".tk-input, .tk-select")) {
+      if (e.target.id === "gconv-right-val") {
+        calcConversions("right");
+        saveState();
+        return;
+      }
+      if (e.target.id === "gconv-left-val") {
+        calcConversions("left");
+        saveState();
+        return;
+      }
+      if (e.target.matches(".tk-input, .tk-select, .gconv-unit-select")) {
         recalcAll();
         saveState();
       }
     });
     document.addEventListener("change", (e) => {
-      if (e.target.matches(".tk-input, .tk-select")) {
+      if (e.target.matches(".tk-input, .tk-select, .gconv-unit-select")) {
         recalcAll();
         saveState();
       }

@@ -348,6 +348,143 @@
   color: var(--ink-muted);
 }
 
+/* Google-Style Two-Box Unit Converter */
+.gconv {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.gconv-cat-wrap {
+  width: 100%;
+}
+
+.gconv-cat-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.55rem 0.9rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gconv-cat-select:focus {
+  outline: none;
+  border-color: var(--brand-teal);
+  box-shadow: 0 0 0 3px rgba(22, 78, 74, 0.14);
+}
+
+.gconv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gconv-box {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--tk-input-bg);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gconv-box:focus-within {
+  border-color: var(--brand-teal);
+  box-shadow: 0 0 0 3px rgba(22, 78, 74, 0.14);
+}
+
+.gconv-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border-hairline);
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.72rem 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gconv-input:focus {
+  outline: none;
+}
+
+.gconv-unit-select {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+}
+
+.gconv-unit-select:focus {
+  outline: none;
+  background: var(--bg-tint);
+}
+
+.gconv-eq {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1;
+  padding: 0 0.15rem;
+}
+
+.gconv-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.2rem;
+}
+
+.gconv-formula-badge {
+  display: inline-block;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background: #F4C430;
+  color: #241B17;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.gconv-formula-text {
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .gconv-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .gconv-eq {
+    font-size: 1.4rem;
+    padding: 0;
+  }
+}
+
 /* Segmented Sub-tabs */
 .seg-tabs {
   display: inline-flex;

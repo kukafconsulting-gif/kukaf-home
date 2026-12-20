@@ -143,49 +143,46 @@
             <article class="calc-card" id="card-converter">
               <div class="calc-card-head">
                 <div>
-                  <h3 class="calc-card-title">Interactive Converter</h3>
-                  <p class="calc-card-sub">Type any value to convert instantly using the locked reference factors.</p>
+                  <h3 class="calc-card-title">Interactive Unit Converter</h3>
+                  <p class="calc-card-sub">Select a category and type in either box to convert live in both directions.</p>
                 </div>
                 <div class="calc-card-actions">
                   <button type="button" class="toolkit-btn toolkit-btn--sm" data-copy-target="summary-converter">Copy Summary</button>
                 </div>
               </div>
 
-              <div class="tk-form-grid">
-                <div class="tk-field">
-                  <label for="conv-pair">Conversion Pair</label>
-                  <select id="conv-pair" class="tk-select" data-persist>
-                    <optgroup label="Length">
-                      <option value="in_cm">Inches &rarr; cm (&times; 2.54)</option>
-                      <option value="cm_in">cm &rarr; Inches (&times; 0.394)</option>
-                      <option value="ft_m">Feet &rarr; m (&times; 0.305)</option>
-                      <option value="m_ft">m &rarr; Feet (&times; 3.28)</option>
-                    </optgroup>
-                    <optgroup label="Weight">
-                      <option value="oz_g">Ounces &rarr; g (&times; 28.35)</option>
-                      <option value="g_oz">g &rarr; Ounces (&times; 0.035)</option>
-                      <option value="lb_g">Pounds &rarr; g (&times; 454)</option>
-                      <option value="g_lb">g &rarr; Pounds (&times; 0.002)</option>
-                      <option value="lb_kg">Pounds &rarr; kg (&times; 0.454)</option>
-                      <option value="kg_lb">kg &rarr; Pounds (&times; 2.21)</option>
-                    </optgroup>
-                    <optgroup label="Volume">
-                      <option value="gal_l">Gallons &rarr; Liters (&times; 3.79)</option>
-                      <option value="l_gal">Liters &rarr; Gallons (&times; 0.264)</option>
-                    </optgroup>
+              <div class="gconv">
+                <div class="gconv-cat-wrap">
+                  <label class="sr-only" for="gconv-category">Measurement category</label>
+                  <select id="gconv-category" class="gconv-cat-select" data-persist>
+                    <option value="length">Length</option>
+                    <option value="weight">Weight</option>
+                    <option value="volume">Volume</option>
+                    <option value="temperature">Temperature</option>
                   </select>
                 </div>
-                <div class="tk-field">
-                  <label for="conv-value">Input Value</label>
-                  <input type="number" id="conv-value" class="tk-input" step="any" min="0" value="10" data-persist>
-                </div>
-              </div>
 
-              <div class="result-grid">
-                <div class="result-box result-box--primary">
-                  <span class="result-label" id="conv-out-label">Result (cm)</span>
-                  <span class="result-value" id="conv-out-value">25.40 cm</span>
-                  <span class="result-sub" id="conv-out-formula">10 &times; 2.54 = 25.40</span>
+                <div class="gconv-row">
+                  <div class="gconv-box">
+                    <label class="sr-only" for="gconv-left-val">Left value</label>
+                    <input type="number" id="gconv-left-val" class="gconv-input" step="any" value="1" data-persist>
+                    <label class="sr-only" for="gconv-left-unit">Left unit</label>
+                    <select id="gconv-left-unit" class="gconv-unit-select" data-persist></select>
+                  </div>
+
+                  <div class="gconv-eq" aria-hidden="true">=</div>
+
+                  <div class="gconv-box">
+                    <label class="sr-only" for="gconv-right-val">Right value</label>
+                    <input type="number" id="gconv-right-val" class="gconv-input" step="any" value="100" data-persist>
+                    <label class="sr-only" for="gconv-right-unit">Right unit</label>
+                    <select id="gconv-right-unit" class="gconv-unit-select" data-persist></select>
+                  </div>
+                </div>
+
+                <div class="gconv-formula">
+                  <span class="gconv-formula-badge">Formula</span>
+                  <span class="gconv-formula-text" id="gconv-formula-text">multiply the length value by 100</span>
                 </div>
               </div>
               <div id="summary-converter" class="sr-only"></div>
