@@ -868,13 +868,13 @@
                 <div class="calc-card-head">
                   <div>
                     <h3 class="calc-card-title">Feed-Lane Soaker Nozzle Calculator</h3>
-                    <p class="calc-card-sub">120&deg; overlapping spray pattern at 7.5&ndash;8 ft spacing, &ge; 1.3 L/min per nozzle.</p>
+                    <p class="calc-card-sub">120&deg; overlapping spray pattern at 2.29&ndash;2.44 m spacing, &ge; 1.3 L/min per nozzle.</p>
                   </div>
                 </div>
                 <div class="tk-form-grid">
                   <div class="tk-field">
-                    <label for="soak-len">Feed Lane Length <span class="tk-unit">(ft)</span></label>
-                    <input type="number" id="soak-len" class="tk-input" step="1" min="1" value="150" data-persist>
+                    <label for="soak-len">Feed Lane Length <span class="tk-unit">(m)</span></label>
+                    <input type="number" id="soak-len" class="tk-input" step="0.5" min="0.5" value="46" data-persist>
                   </div>
                   <div class="tk-field">
                     <label for="soak-flow">Flow per Nozzle <span class="tk-unit">(L/min, target &ge; 1.3)</span></label>
@@ -885,7 +885,7 @@
                   <div class="result-box result-box--primary">
                     <span class="result-label">Number of Nozzles</span>
                     <span class="result-value" id="out-soak-nozzles">--</span>
-                    <span class="result-sub" id="out-soak-raw">Length (ft) / 7.5</span>
+                    <span class="result-sub" id="out-soak-raw">Length (m) &divide; 2.29 m</span>
                   </div>
                   <div class="result-box">
                     <span class="result-label">Total Required Flow</span>
@@ -897,8 +897,8 @@
                 <details class="formula-details">
                   <summary>Formula &amp; Spacing Note</summary>
                   <div class="formula-body">
-                    <p><code>Nozzles = Feed Lane Length (ft) / 7.5</code> (rounded up to whole nozzles for coverage).</p>
-                    <p>Target &ge; 1.3 L/min per nozzle with 7.5&ndash;8 ft spacing for 120&deg; overlapping spray patterns.</p>
+                    <p><code>Nozzles = Feed Lane Length (m) / 2.29</code> (rounded up to whole nozzles for coverage).</p>
+                    <p>Target &ge; 1.3 L/min per nozzle with 2.29&ndash;2.44 m spacing for 120&deg; overlapping spray patterns.</p>
                   </div>
                 </details>
               </article>
@@ -1267,7 +1267,7 @@
 
   <div class="tk-toast" id="tk-toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/js/main.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="../assets/js/main.js?v=7" defer></script>
+  <script src="app.js?v=7" defer></script>
 </body>
 </html>

@@ -775,19 +775,19 @@
   }
 
   function calcSoaker() {
-    const lenFt = num("soak-len");
+    const lenM = num("soak-len");
     const flow = num("soak-flow");
-    if (!Number.isFinite(lenFt) || lenFt <= 0 || !Number.isFinite(flow) || flow <= 0) return;
+    if (!Number.isFinite(lenM) || lenM <= 0 || !Number.isFinite(flow) || flow <= 0) return;
 
-    const rawNozzles = lenFt / 7.5;
+    const spacingM = 2.29;
+    const rawNozzles = lenM / spacingM;
     const nozzles = Math.ceil(rawNozzles);
     const totalFlow = nozzles * flow;
-    const lenM = lenFt * 0.305;
 
     setText("out-soak-nozzles", `${nozzles}`);
-    setText("out-soak-raw", `Exact: ${fmt(rawNozzles, 1)} (${fmt(lenFt, 0)} ft ÷ 7.5)`);
+    setText("out-soak-raw", `Exact: ${fmt(rawNozzles, 1)} (${fmt(lenM, 1)} m ÷ ${spacingM} m)`);
     setText("out-soak-total", `${fmt(totalFlow, 1)} L/min`);
-    setText("out-soak-len-m", `Lane: ${fmt(lenM, 1)} m | 7.5–8 ft spacing`);
+    setText("out-soak-len-m", `Lane: ${fmt(lenM, 1)} m | 2.29–2.44 m spacing`);
 
     if (flow >= 1.3) setBadge("badge-soak", "green", "Flow OK (≥1.3)");
     else setBadge("badge-soak", "red", "Low Flow (<1.3)");
