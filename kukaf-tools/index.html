@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kukaf Tools — Dairy Mathematical &amp; Analytical Calculators</title>
-  <meta name="description" content="Practical SI-metric mathematical and analytical tools for intensive dairy farming: heat-stress THI, feed efficiency, water sizing, time-budget audits, and lactation forecasting.">
+  <title>Dairy Farm Management Toolkit — Kukaf Tools</title>
+  <meta name="description" content="Complete offline-ready dairy farm calculators, herd-monitoring tools, ration balancers, footbath dosing, THI alerts, and unit conversion tables by Kukaf Consulting.">
   <link rel="canonical" href="https://kukaf.com/kukaf-tools/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kukaf Tools — Dairy Mathematical &amp; Analytical Calculators">
-  <meta property="og:description" content="Field-ready SI-metric calculators and analytical models for commercial dairy farms, nutritionists, and veterinarians.">
+  <meta property="og:title" content="Dairy Farm Management Toolkit — Kukaf Tools">
+  <meta property="og:description" content="Pure HTML/CSS/JS everyday calculators and herd-monitoring tools for dairy managers and barn/feed-room teams.">
   <meta property="og:url" content="https://kukaf.com/kukaf-tools/">
   <meta property="og:image" content="https://kukaf.com/assets/images/kukaf-logo.jpg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
@@ -18,13 +18,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Unified Kukaf Masthead -->
   <header class="site-masthead" role="banner">
     <div class="container masthead-inner">
       <a class="brand-wordmark" href="https://kukaf.com">
@@ -70,138 +72,1190 @@
   </header>
 
   <main class="site-main" id="main-content">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="container">
-        <p class="kicker">Kukaf Tools &middot; In Development</p>
-        <h1 class="hero-title" style="max-width: 18ch;">Dairy mathematical &amp; analytical tools.</h1>
-        <p class="hero-lead" style="max-width: 60ch;">
-          A growing collection of browser-based calculators and herd analytics built strictly on SI metric standards (kg, L, m, &deg;C, MJ/kg DM) to turn barn measurements into immediate management decisions.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#planned-tools">View Tool Roadmap</a>
-          <a class="btn btn-secondary" href="https://blog.kukaf.com">Read Technical Guides</a>
+    <!-- Toolkit Hero -->
+    <section class="toolkit-hero">
+      <div class="container toolkit-hero-inner">
+        <div>
+          <p class="print-only-header">Kukaf Dairy Consulting &middot; kukaf.com/kukaf-tools &middot; Printed <span id="print-date"></span></p>
+          <p class="kicker">Kukaf Tools &middot; Offline-Ready Suite</p>
+          <h1 class="toolkit-title">Dairy Farm Management Toolkit</h1>
+          <p class="toolkit-lead">
+            Everyday calculators, herd-monitoring indexes, ration balancers, footbath mixing recipes, and unit conversions for dairy managers and barn/feed-room teams.
+          </p>
         </div>
-        <div class="hero-meta-note">
-          <span class="hero-meta-item"><span class="hero-meta-dot" aria-hidden="true"></span>Zero Install &middot; Client-Side</span>
-          <span class="hero-meta-item"><span class="hero-meta-dot" aria-hidden="true"></span>100% SI Metric Units</span>
+        <div class="toolkit-hero-actions">
+          <button type="button" class="toolkit-btn" id="btn-print-module">Print Active Section</button>
+          <button type="button" class="toolkit-btn" id="btn-reset-defaults">Reset Defaults</button>
         </div>
       </div>
     </section>
 
-    <!-- Planned Analytical Tools Grid -->
-    <section class="pillars-section" id="planned-tools" aria-labelledby="tools-heading">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <p class="kicker">Module Directory</p>
-            <h2 class="section-heading" id="tools-heading">Planned dairy calculators</h2>
+    <!-- Main Workspace -->
+    <section class="toolkit-workspace">
+      <div class="container toolkit-grid">
+        <!-- Sidebar Navigation -->
+        <aside class="toolkit-nav" aria-label="Toolkit Modules">
+          <p class="toolkit-nav-label">8 Tool Modules</p>
+          <div class="toolkit-tab-list" role="tablist" aria-orientation="vertical">
+            <button type="button" class="toolkit-tab is-active" role="tab" aria-selected="true" aria-controls="panel-conversions" data-tab="conversions">
+              <span class="toolkit-tab-num">01</span><span>Unit Conversions</span>
+            </button>
+            <button type="button" class="toolkit-tab" role="tab" aria-selected="false" aria-controls="panel-milk" data-tab="milk">
+              <span class="toolkit-tab-num">02</span><span>Milk &amp; Feed Efficiency</span>
+            </button>
+            <button type="button" class="toolkit-tab" role="tab" aria-selected="false" aria-controls="panel-nutrition" data-tab="nutrition">
+              <span class="toolkit-tab-num">03</span><span>Nutrition &amp; Ration</span>
+            </button>
+            <button type="button" class="toolkit-tab" role="tab" aria-selected="false" aria-controls="panel-water" data-tab="water">
+              <span class="toolkit-tab-num">04</span><span>Water Intake</span>
+            </button>
+            <button type="button" class="toolkit-tab" role="tab" aria-selected="false" aria-controls="panel-heat" data-tab="heat">
+              <span class="toolkit-tab-num">05</span><span>Heat Stress &amp; Cooling</span>
+            </button>
+            <button type="button" class="toolkit-tab" role="tab" aria-selected="false" aria-controls="panel-comfort" data-tab="comfort">
+              <span class="toolkit-tab-num">06</span><span>Comfort &amp; Footbath</span>
+            </button>
+            <button type="button" class="toolkit-tab" role="tab" aria-selected="false" aria-controls="panel-repro" data-tab="repro">
+              <span class="toolkit-tab-num">07</span><span>Reproduction &amp; Herd</span>
+            </button>
+            <button type="button" class="toolkit-tab" role="tab" aria-selected="false" aria-controls="panel-parlor" data-tab="parlor">
+              <span class="toolkit-tab-num">08</span><span>Parlor &amp; Calf Cold</span>
+            </button>
           </div>
-          <p class="section-lead">
-            Each tool will be released right here as a standalone module with clear formulas, benchmark ranges, and printable barn summaries.
+          <p class="toolkit-nav-note">
+            All inputs save automatically in your browser (<code>localStorage</code>) and work offline with zero external API calls.
           </p>
-        </div>
+        </aside>
 
-        <div class="bento-grid">
-          <!-- Tool 1 -->
-          <article class="bento-card bento-span-7">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z"></path>
-                </svg>
-              </span>
-              <span class="bento-num">01 / COMING SOON</span>
-            </div>
-            <div>
-              <h3 class="bento-title">THI &amp; Heat-Stress Loss Estimator</h3>
-              <p class="bento-copy">
-                Calculate Temperature-Humidity Index from barn dry-bulb temperature (&deg;C) and relative humidity (%) to estimate daily milk loss, dry matter intake drop, and cooling urgency thresholds.
-              </p>
-            </div>
-            <div class="bento-tags">
-              <span class="bento-tag">&deg;C / % RH</span>
-              <span class="bento-tag">THI Index</span>
-              <span class="bento-tag">Yield Loss</span>
-            </div>
-          </article>
+        <!-- Tool Panels Container -->
+        <div class="toolkit-panels">
 
-          <!-- Tool 2 -->
-          <article class="bento-card bento-card--tint bento-span-5">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                </svg>
-              </span>
-              <span class="bento-num">02 / COMING SOON</span>
+          <!-- ==================== MODULE 1: UNIT CONVERSIONS ==================== -->
+          <section class="module-panel is-active" id="panel-conversions" role="tabpanel">
+            <div class="module-header">
+              <div>
+                <p class="module-kicker">Module 01</p>
+                <h2 class="module-title">Metric &amp; Unit Conversion Tables</h2>
+                <p class="module-desc">Instant two-way barn converter and printable wall reference chart.</p>
+              </div>
             </div>
-            <div>
-              <h3 class="bento-title">Water Intake &amp; Trough Sizing</h3>
-              <p class="bento-copy">
-                Estimate herd water demand (L/cow/day), post-milking peak flow rates (L/min), and minimum linear trough space (cm/cow) across lactation groups and heat loads.
-              </p>
-            </div>
-            <div class="bento-tags">
-              <span class="bento-tag">L/cow/day</span>
-              <span class="bento-tag">Flow Rate</span>
-              <span class="bento-tag">Trough cm</span>
-            </div>
-          </article>
 
-          <!-- Tool 3 -->
-          <article class="bento-card bento-card--tint bento-span-5">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <polyline points="12 7 12 12 15.5 14"></polyline>
-                </svg>
-              </span>
-              <span class="bento-num">03 / COMING SOON</span>
-            </div>
-            <div>
-              <h3 class="bento-title">24-Hour Time-Budget Analyzer</h3>
-              <p class="bento-copy">
-                Model holding-pen wait time, milking duration, eating bouts, and stall stocking density to pinpoint hidden standing bottlenecks costing daily milk yield.
-              </p>
-            </div>
-            <div class="bento-tags">
-              <span class="bento-tag">Lying Time</span>
-              <span class="bento-tag">Stocking %</span>
-              <span class="bento-tag">Milk Impact</span>
-            </div>
-          </article>
+            <article class="calc-card" id="card-converter">
+              <div class="calc-card-head">
+                <div>
+                  <h3 class="calc-card-title">Interactive Converter</h3>
+                  <p class="calc-card-sub">Type any value to convert instantly using the locked reference factors.</p>
+                </div>
+                <div class="calc-card-actions">
+                  <button type="button" class="toolkit-btn toolkit-btn--sm" data-copy-target="summary-converter">Copy Summary</button>
+                </div>
+              </div>
 
-          <!-- Tool 4 -->
-          <article class="bento-card bento-card--teal bento-span-7">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="3 17 9 11 13 15 21 7"></polyline>
-                  <polyline points="15 7 21 7 21 13"></polyline>
-                </svg>
-              </span>
-              <span class="bento-num">04 / COMING SOON</span>
+              <div class="tk-form-grid">
+                <div class="tk-field">
+                  <label for="conv-pair">Conversion Pair</label>
+                  <select id="conv-pair" class="tk-select" data-persist>
+                    <optgroup label="Length">
+                      <option value="in_cm">Inches &rarr; cm (&times; 2.54)</option>
+                      <option value="cm_in">cm &rarr; Inches (&times; 0.394)</option>
+                      <option value="ft_m">Feet &rarr; m (&times; 0.305)</option>
+                      <option value="m_ft">m &rarr; Feet (&times; 3.28)</option>
+                    </optgroup>
+                    <optgroup label="Weight">
+                      <option value="oz_g">Ounces &rarr; g (&times; 28.35)</option>
+                      <option value="g_oz">g &rarr; Ounces (&times; 0.035)</option>
+                      <option value="lb_g">Pounds &rarr; g (&times; 454)</option>
+                      <option value="g_lb">g &rarr; Pounds (&times; 0.002)</option>
+                      <option value="lb_kg">Pounds &rarr; kg (&times; 0.454)</option>
+                      <option value="kg_lb">kg &rarr; Pounds (&times; 2.21)</option>
+                    </optgroup>
+                    <optgroup label="Volume">
+                      <option value="gal_l">Gallons &rarr; Liters (&times; 3.79)</option>
+                      <option value="l_gal">Liters &rarr; Gallons (&times; 0.264)</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="tk-field">
+                  <label for="conv-value">Input Value</label>
+                  <input type="number" id="conv-value" class="tk-input" step="any" min="0" value="10" data-persist>
+                </div>
+              </div>
+
+              <div class="result-grid">
+                <div class="result-box result-box--primary">
+                  <span class="result-label" id="conv-out-label">Result (cm)</span>
+                  <span class="result-value" id="conv-out-value">25.40 cm</span>
+                  <span class="result-sub" id="conv-out-formula">10 &times; 2.54 = 25.40</span>
+                </div>
+              </div>
+              <div id="summary-converter" class="sr-only"></div>
+            </article>
+
+            <article class="calc-card">
+              <div class="calc-card-head">
+                <div>
+                  <h3 class="calc-card-title">Quick Reference Conversion Table</h3>
+                  <p class="calc-card-sub">Keep printed in the feed room, parlor office, or chemical cabinet.</p>
+                </div>
+                <div class="calc-card-actions">
+                  <button type="button" class="toolkit-btn toolkit-btn--sm" data-print-card="card-conv-table">Print Table</button>
+                </div>
+              </div>
+
+              <div id="card-conv-table" class="tk-table-wrap">
+                <table class="tk-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>To Metric</th>
+                      <th>Factor</th>
+                      <th>From Metric</th>
+                      <th>Factor</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Length</td><td>Inches &rarr; cm</td><td class="num">&times; 2.54</td><td>cm &rarr; Inches</td><td class="num">&times; 0.394</td></tr>
+                    <tr><td>Length</td><td>Feet &rarr; m</td><td class="num">&times; 0.305</td><td>m &rarr; Feet</td><td class="num">&times; 3.28</td></tr>
+                    <tr><td>Weight</td><td>Ounces &rarr; g</td><td class="num">&times; 28.35</td><td>g &rarr; Ounces</td><td class="num">&times; 0.035</td></tr>
+                    <tr><td>Weight</td><td>Pounds &rarr; g</td><td class="num">&times; 454</td><td>g &rarr; Pounds</td><td class="num">&times; 0.002</td></tr>
+                    <tr><td>Weight</td><td>Pounds &rarr; kg</td><td class="num">&times; 0.454</td><td>kg &rarr; Pounds</td><td class="num">&times; 2.21</td></tr>
+                    <tr><td>Volume</td><td>Gallons &rarr; Liters</td><td class="num">&times; 3.79</td><td>Liters &rarr; Gallons</td><td class="num">&times; 0.264</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <!-- ==================== MODULE 2: MILK & FEED EFFICIENCY ==================== -->
+          <section class="module-panel" id="panel-milk" role="tabpanel">
+            <div class="module-header">
+              <div>
+                <p class="module-kicker">Module 02</p>
+                <h2 class="module-title">Milk Production &amp; Feed Efficiency</h2>
+                <p class="module-desc">Standardize yield by fat and protein, evaluate feed conversion, and split milk between concentrate and forage.</p>
+              </div>
             </div>
-            <div>
-              <h3 class="bento-title">Feed Efficiency &amp; IOFC Calculator</h3>
-              <p class="bento-copy">
-                Compute Energy-Corrected Milk (ECM), milk-to-feed conversion ratio (kg/kg DM), and Income Over Feed Cost (IOFC) to benchmark pen profitability objectively.
-              </p>
+
+            <article class="calc-card">
+              <div class="calc-card-head">
+                <div>
+                  <h3 class="calc-card-title">ECM, 4% FCM, Feed Efficiency &amp; Concentrate/Forage Split</h3>
+                  <p class="calc-card-sub">Shared herd milk and intake inputs drive all four metrics live.</p>
+                </div>
+                <div class="calc-card-actions">
+                  <button type="button" class="toolkit-btn toolkit-btn--sm" data-copy-target="summary-milk">Copy Summary</button>
+                </div>
+              </div>
+
+              <div class="tk-form-grid">
+                <div class="tk-field">
+                  <label for="milk-yield">Daily Milk Yield <span class="tk-unit">(kg or L/cow/d)</span></label>
+                  <input type="number" id="milk-yield" class="tk-input" step="0.1" min="0" value="35" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="milk-fat">Butterfat <span class="tk-unit">(%)</span></label>
+                  <input type="number" id="milk-fat" class="tk-input" step="0.01" min="0" max="15" value="3.9" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="milk-prot">True Protein <span class="tk-unit">(%)</span></label>
+                  <input type="number" id="milk-prot" class="tk-input" step="0.01" min="0" max="10" value="3.2" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="milk-dmi">Daily DMI <span class="tk-unit">(kg DM/cow/d)</span></label>
+                  <input type="number" id="milk-dmi" class="tk-input" step="0.1" min="0.1" value="23.5" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="milk-conc">Concentrate Fed <span class="tk-unit">(kg/cow/d)</span></label>
+                  <input type="number" id="milk-conc" class="tk-input" step="0.1" min="0" value="8.5" data-persist>
+                </div>
+              </div>
+
+              <div class="result-grid">
+                <div class="result-box result-box--primary">
+                  <span class="result-label">Energy-Corrected Milk (ECM)</span>
+                  <span class="result-value" id="out-ecm">--</span>
+                  <span class="result-sub">kg/cow/day</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">4% Fat-Corrected Milk (FCM)</span>
+                  <span class="result-value" id="out-fcm">--</span>
+                  <span class="result-sub">L/cow/day</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">Feed Efficiency (FE)</span>
+                  <span class="result-value" id="out-fe">--</span>
+                  <span class="result-sub">kg ECM / kg DMI</span>
+                  <span class="status-badge status-neutral" id="badge-fe">--</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">Milk from Concentrate</span>
+                  <span class="result-value" id="out-milk-conc">--</span>
+                  <span class="result-sub">L/cow/day (&divide; 0.45)</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">Milk from Forage</span>
+                  <span class="result-value" id="out-milk-forage">--</span>
+                  <span class="result-sub">L/cow/day (FCM &minus; conc.)</span>
+                  <span class="status-badge status-neutral" id="badge-forage-milk">--</span>
+                </div>
+              </div>
+              <div id="val-milk" class="validation-msg" hidden></div>
+              <div id="summary-milk" class="sr-only"></div>
+
+              <details class="formula-details">
+                <summary>Formulas &amp; Benchmarks</summary>
+                <div class="formula-body">
+                  <p><code>ECM = Milk &times; [(383 &times; Fat%) + (242 &times; Protein%) + 783.2] / 3140</code></p>
+                  <p><code>4% FCM (L) = (0.4 &times; Yield) + (15 &times; Yield &times; Fat% / 100)</code></p>
+                  <p><code>FE = kg ECM / kg DMI</code> &mdash; Typical lactating targets: &ge; 1.50 (On Target), 1.30&ndash;1.49 (Watch), &lt; 1.30 (Action Needed).</p>
+                  <p><code>Milk from Concentrate = Concentrate (kg/d) / 0.45</code> | <code>Milk from Forage = 4% FCM &minus; Milk from Concentrate</code>.</p>
+                </div>
+              </details>
+            </article>
+          </section>
+
+          <!-- ==================== MODULE 3: NUTRITION & RATION ==================== -->
+          <section class="module-panel" id="panel-nutrition" role="tabpanel">
+            <div class="module-header">
+              <div>
+                <p class="module-kicker">Module 03</p>
+                <h2 class="module-title">Nutrition, Forage Quality &amp; Ration Calculators</h2>
+                <p class="module-desc">Compare DMI equations, balance forage-to-concentrate mixes, analyze forages, and track TMR/silo consistency.</p>
+              </div>
             </div>
-            <div class="bento-tags">
-              <span class="bento-tag">kg ECM</span>
-              <span class="bento-tag">kg/kg DM</span>
-              <span class="bento-tag">IOFC</span>
-              <span class="bento-tag">DMI</span>
+
+            <!-- 3A: DMI Estimators -->
+            <article class="calc-card">
+              <div class="calc-card-head">
+                <div>
+                  <h3 class="calc-card-title">Dry Matter Intake (DMI) Estimators — Side-by-Side Comparison</h3>
+                  <p class="calc-card-sub">Compare four established DMI equations from one herd profile.</p>
+                </div>
+                <div class="calc-card-actions">
+                  <button type="button" class="toolkit-btn toolkit-btn--sm" data-copy-target="summary-dmi">Copy Summary</button>
+                </div>
+              </div>
+
+              <div class="tk-form-grid">
+                <div class="tk-field">
+                  <label for="dmi-bw">Bodyweight (BW) <span class="tk-unit">(kg)</span></label>
+                  <input type="number" id="dmi-bw" class="tk-input" step="5" min="100" value="650" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="dmi-milk">Milk Yield <span class="tk-unit">(kg/d)</span></label>
+                  <input type="number" id="dmi-milk" class="tk-input" step="0.5" min="0" value="35" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="dmi-fcm">4% FCM <span class="tk-unit">(kg/d)</span></label>
+                  <input type="number" id="dmi-fcm" class="tk-input" step="0.5" min="0" value="34.5" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="dmi-ndf">Forage NDF <span class="tk-unit">(% of DM)</span></label>
+                  <input type="number" id="dmi-ndf" class="tk-input" step="0.5" min="10" max="80" value="32" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="dmi-wol">Week of Lactation (WOL) <span class="tk-unit">(wk)</span></label>
+                  <input type="number" id="dmi-wol" class="tk-input" step="1" min="1" max="60" value="12" data-persist>
+                </div>
+              </div>
+
+              <div class="result-grid">
+                <div class="result-box">
+                  <span class="result-label">Forage NDF Rule</span>
+                  <span class="result-value" id="out-dmi-ndf">--</span>
+                  <span class="result-sub" id="out-dmi-ndf-pct">% of BW (120 / NDF%)</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">Simple Lactating</span>
+                  <span class="result-value" id="out-dmi-simple">--</span>
+                  <span class="result-sub">kg DM/day</span>
+                </div>
+                <div class="result-box result-box--primary">
+                  <span class="result-label">NRC (2001) Simplified</span>
+                  <span class="result-value" id="out-dmi-nrc">--</span>
+                  <span class="result-sub">kg DM/day</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">Roseler et al. (1997)</span>
+                  <span class="result-value" id="out-dmi-roseler">--</span>
+                  <span class="result-sub">kg DM/day (WOL adjusted)</span>
+                </div>
+              </div>
+              <div id="summary-dmi" class="sr-only"></div>
+
+              <details class="formula-details">
+                <summary>DMI Equations</summary>
+                <div class="formula-body">
+                  <p><code>Forage NDF Rule: DMI (% BW) = 120 / NDF%</code></p>
+                  <p><code>Simple Estimate: DMI (kg/d) = 0.025 &times; BW + 0.1 &times; Milk</code></p>
+                  <p><code>NRC (2001) Simplified: DMI (kg/d) = 0.1 &times; BW^0.75 + 0.38 &times; FCM</code></p>
+                  <p><code>Roseler (1997): DMI = 0.372 &times; FCM + 0.0968 &times; BW^0.75 &times; [1 &minus; e^(-0.192 &times; (WOL + 3.67))]</code></p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 3B: Forage-to-Concentrate Ration Balance & As-Fed Converter -->
+            <article class="calc-card" id="card-ration">
+              <div class="calc-card-head">
+                <div>
+                  <h3 class="calc-card-title">Forage-to-Concentrate Balance &amp; As-Fed Mixer Converter</h3>
+                  <p class="calc-card-sub">Solve target diet ME density (M/D) and convert DM weights to as-fed loader weights.</p>
+                </div>
+                <div class="calc-card-actions">
+                  <button type="button" class="toolkit-btn toolkit-btn--sm" data-copy-target="summary-ration">Copy Recipe</button>
+                  <button type="button" class="toolkit-btn toolkit-btn--sm" data-print-card="card-ration">Print</button>
+                </div>
+              </div>
+
+              <div class="tk-form-grid">
+                <div class="tk-field">
+                  <label for="rat-dmi">Target DMI <span class="tk-unit">(kg DM/cow/d)</span></label>
+                  <input type="number" id="rat-dmi" class="tk-input" step="0.1" min="0.1" value="23" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="rat-mc">Concentrate ME (M<sub>C</sub>) <span class="tk-unit">(MJ/kg DM)</span></label>
+                  <input type="number" id="rat-mc" class="tk-input" step="0.1" min="0.1" value="13.2" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="rat-mf">Forage ME (M<sub>F</sub>) <span class="tk-unit">(MJ/kg DM)</span></label>
+                  <input type="number" id="rat-mf" class="tk-input" step="0.1" min="0.1" value="10.2" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="rat-md">Required Diet M/D <span class="tk-unit">(MJ/kg DM)</span></label>
+                  <input type="number" id="rat-md" class="tk-input" step="0.1" min="0.1" value="11.5" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="rat-forage-dm-prop">Forage DM Proportion <span class="tk-unit">(0&ndash;1, e.g. 0.35)</span></label>
+                  <input type="number" id="rat-forage-dm-prop" class="tk-input" step="0.01" min="0.05" max="1" value="0.35" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="rat-conc-dm-prop">Concentrate DM Proportion <span class="tk-unit">(0&ndash;1, e.g. 0.88)</span></label>
+                  <input type="number" id="rat-conc-dm-prop" class="tk-input" step="0.01" min="0.05" max="1" value="0.88" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="rat-cows">Number of Cows <span class="tk-unit">(mixer batch)</span></label>
+                  <input type="number" id="rat-cows" class="tk-input" step="1" min="1" value="100" data-persist>
+                </div>
+              </div>
+
+              <div class="result-grid">
+                <div class="result-box result-box--primary">
+                  <span class="result-label">Forage DM / Cow</span>
+                  <span class="result-value" id="out-rat-for-dm">--</span>
+                  <span class="result-sub" id="out-rat-for-pct">kg DM/d</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">Concentrate DM / Cow</span>
+                  <span class="result-value" id="out-rat-conc-dm">--</span>
+                  <span class="result-sub" id="out-rat-conc-pct">kg DM/d</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">Forage As-Fed / Cow</span>
+                  <span class="result-value" id="out-rat-for-af">--</span>
+                  <span class="result-sub" id="out-rat-for-batch">batch total</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">Concentrate As-Fed / Cow</span>
+                  <span class="result-value" id="out-rat-conc-af">--</span>
+                  <span class="result-sub" id="out-rat-conc-batch">batch total</span>
+                </div>
+              </div>
+              <div id="val-ration" class="validation-msg" hidden></div>
+              <div id="summary-ration" class="sr-only"></div>
+
+              <details class="formula-details">
+                <summary>Ration &amp; As-Fed Formulas</summary>
+                <div class="formula-body">
+                  <p><code>Forage DM (kg/d) = [DMI &times; (M_C &minus; M/D)] / (M_C &minus; M_F)</code></p>
+                  <p><code>Concentrate DM (kg/d) = DMI &minus; Forage DM</code></p>
+                  <p><code>As-Fed Weight = DM Weight / Feed DM Proportion</code></p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 3C: Forage Analysis Formulas -->
+            <article class="calc-card">
+              <div class="calc-card-head">
+                <div>
+                  <h3 class="calc-card-title">Forage Analysis Formulas (DM Basis)</h3>
+                  <p class="calc-card-sub">Compute DDM, TDN, NE<sub>L</sub>, Digestible Protein, and Silage ME from lab values.</p>
+                </div>
+                <div class="calc-card-actions">
+                  <button type="button" class="toolkit-btn toolkit-btn--sm" data-copy-target="summary-forage">Copy Summary</button>
+                </div>
+              </div>
+
+              <div class="tk-form-grid">
+                <div class="tk-field">
+                  <label for="for-type">Forage Type</label>
+                  <select id="for-type" class="tk-select" data-persist>
+                    <option value="alfalfa">Alfalfa / Legume Haylage</option>
+                    <option value="grass">Grass Forage</option>
+                    <option value="mix">Alfalfa-Grass Mixture</option>
+                    <option value="corn">Corn Silage</option>
+                  </select>
+                </div>
+                <div class="tk-field">
+                  <label for="for-adf">ADF <span class="tk-unit">(% of DM)</span></label>
+                  <input type="number" id="for-adf" class="tk-input" step="0.1" min="0" max="70" value="30" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="for-cp">Crude Protein (CP) <span class="tk-unit">(% of DM)</span></label>
+                  <input type="number" id="for-cp" class="tk-input" step="0.1" min="0" max="40" value="18" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="for-domd">DOMD <span class="tk-unit">(g/kg DM)</span></label>
+                  <input type="number" id="for-domd" class="tk-input" step="1" min="0" max="1000" value="680" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="for-madf">MADF <span class="tk-unit">(g/kg DM)</span></label>
+                  <input type="number" id="for-madf" class="tk-input" step="1" min="0" max="600" value="320" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="for-ncd">NCD <span class="tk-unit">(g/kg DM)</span></label>
+                  <input type="number" id="for-ncd" class="tk-input" step="1" min="0" max="1000" value="650" data-persist>
+                </div>
+              </div>
+
+              <div class="result-grid">
+                <div class="result-box">
+                  <span class="result-label">DDM</span>
+                  <span class="result-value" id="out-for-ddm">--</span>
+                  <span class="result-sub">% (88.9 &minus; 0.779&times;ADF)</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">TDN</span>
+                  <span class="result-value" id="out-for-tdn">--</span>
+                  <span class="result-sub" id="out-for-tdn-sub">% of DM</span>
+                </div>
+                <div class="result-box result-box--primary">
+                  <span class="result-label">NE<sub>L</sub></span>
+                  <span class="result-value" id="out-for-nel">--</span>
+                  <span class="result-sub" id="out-for-nel-sub">Mcal/lb</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">Digestible Protein (DP)</span>
+                  <span class="result-value" id="out-for-dp">--</span>
+                  <span class="result-sub" id="out-for-dp-alt">alternative rule</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">ME from DOMD</span>
+                  <span class="result-value" id="out-me-domd">--</span>
+                  <span class="result-sub">MJ/kg DM</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">ME from MADF</span>
+                  <span class="result-value" id="out-me-madf">--</span>
+                  <span class="result-sub">MJ/kg DM</span>
+                </div>
+                <div class="result-box">
+                  <span class="result-label">ME from NCD</span>
+                  <span class="result-value" id="out-me-ncd">--</span>
+                  <span class="result-sub">MJ/kg DM</span>
+                </div>
+              </div>
+              <div id="summary-forage" class="sr-only"></div>
+
+              <details class="formula-details">
+                <summary>Forage Lab Formulas</summary>
+                <div class="formula-body">
+                  <p><code>DDM% = 88.9 &minus; (0.779 &times; ADF%)</code></p>
+                  <p><code>TDN%: Legumes/Grasses = 88.9 &minus; (0.79 &times; ADF%) | Corn Silage = 87.84 &minus; (0.70 &times; ADF%)</code></p>
+                  <p><code>NE_L (Mcal/lb): Alfalfa = 1.044 &minus; 0.0123&times;ADF% | Grass = 1.50 &minus; 0.0267&times;ADF% | Mix = 1.044 &minus; 0.0131&times;ADF% (or 0.01114&times;TDN% &minus; 0.054)</code></p>
+                  <p><code>DP%: Corn Silage = (CP% &times; 0.908) &minus; 3.77 (alt: 0.70 &times; CP%) | Alfalfa Haylage = CP% &minus; 4.4 (alt: 0.72 &times; CP%)</code></p>
+                  <p><code>Silage ME (MJ/kg DM): DOMD &times; 0.016 | 15.0 &minus; (0.0140 &times; MADF) | 5.45 + (0.0085 &times; NCD)</code></p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 3D: TMR Consistency (PSPS CV) -->
+            <article class="calc-card">
+              <div class="calc-card-head">
+                <div>
+                  <h3 class="calc-card-title">Penn State Particle Separator (PSPS) CV Calculator</h3>
+                  <p class="calc-card-sub">Enter 10 bunk sample weights (g) per screen. Target: middle/bottom screen CV &le; 3%.</p>
+                </div>
+                <div class="calc-card-actions">
+                  <button type="button" class="toolkit-btn toolkit-btn--sm" data-copy-target="summary-psps">Copy Summary</button>
+                </div>
+              </div>
+
+              <div class="tk-field" style="margin-bottom:0.75rem;">
+                <label>Top Screen Samples (g) &mdash; 10 positions</label>
+                <div class="psps-grid" id="psps-top-inputs"></div>
+              </div>
+              <div class="tk-field" style="margin-bottom:0.75rem;">
+                <label>Middle Screen Samples (g) &mdash; 10 positions</label>
+                <div class="psps-grid" id="psps-mid-inputs"></div>
+              </div>
+              <div class="tk-field" style="margin-bottom:0.5rem;">
+                <label>Bottom Screen / Pan Samples (g) &mdash; 10 positions</label>
+                <div class="psps-grid" id="psps-bot-inputs"></div>
+              </div>
+
+              <div class="tk-table-wrap">
+                <table class="tk-table">
+                  <thead>
+                    <tr>
+                      <th>Screen</th>
+                      <th>Mean (g)</th>
+                      <th>SD (g)</th>
+                      <th>CV (%)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Top</td>
+                      <td class="num" id="psps-top-mean">--</td>
+                      <td class="num" id="psps-top-sd">--</td>
+                      <td class="num" id="psps-top-cv">--</td>
+                      <td><span class="status-badge status-neutral" id="psps-top-badge">--</span></td>
+                    </tr>
+                    <tr>
+                      <td>Middle</td>
+                      <td class="num" id="psps-mid-mean">--</td>
+                      <td class="num" id="psps-mid-sd">--</td>
+                      <td class="num" id="psps-mid-cv">--</td>
+                      <td><span class="status-badge status-neutral" id="psps-mid-badge">--</span></td>
+                    </tr>
+                    <tr>
+                      <td>Bottom / Pan</td>
+                      <td class="num" id="psps-bot-mean">--</td>
+                      <td class="num" id="psps-bot-sd">--</td>
+                      <td class="num" id="psps-bot-cv">--</td>
+                      <td><span class="status-badge status-neutral" id="psps-bot-badge">--</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div id="summary-psps" class="sr-only"></div>
+            </article>
+
+            <!-- 3E: Silo Density & Grazing Wedge -->
+            <div class="calc-two-col">
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">Bunker / Pile Silo Density</h3>
+                    <p class="calc-card-sub">Target: &ge; 700 kg/m&sup3; as-fed &amp; porosity &lt; 40%.</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="silo-weight">Silage Weight <span class="tk-unit">(kg as-fed)</span></label>
+                    <input type="number" id="silo-weight" class="tk-input" step="100" min="0" value="360000" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="silo-vol">Packed Volume <span class="tk-unit">(m&sup3;)</span></label>
+                    <input type="number" id="silo-vol" class="tk-input" step="1" min="0.1" value="480" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="silo-dm">Silage DM <span class="tk-unit">(%)</span></label>
+                    <input type="number" id="silo-dm" class="tk-input" step="0.5" min="10" max="70" value="34" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Bulk Density (As-Fed)</span>
+                    <span class="result-value" id="out-silo-density">--</span>
+                    <span class="result-sub" id="out-silo-dm-density">kg DM/m&sup3;</span>
+                    <span class="status-badge status-neutral" id="badge-silo-density">--</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Est. Porosity</span>
+                    <span class="result-value" id="out-silo-porosity">--</span>
+                    <span class="result-sub">Target &lt; 40%</span>
+                    <span class="status-badge status-neutral" id="badge-silo-porosity">--</span>
+                  </div>
+                </div>
+                <details class="formula-details">
+                  <summary>Formula &amp; Porosity Basis</summary>
+                  <div class="formula-body">
+                    <p><code>Bulk Density = Weight (kg) / Volume (m&sup3;)</code></p>
+                    <p><code>DM Density = Bulk Density &times; (DM% / 100)</code></p>
+                    <p><code>Porosity (%) = [1 &minus; (Bulk Density / (1000 &times; (DM% / 100) / 1.56 + 1000 &times; (1 &minus; DM% / 100))?)]</code> Standard silage estimate: <code>1 &minus; DM_Density/1560 &minus; (Bulk_Density &minus; DM_Density)/1000</code>.</p>
+                  </div>
+                </details>
+              </article>
+
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">Grazing Wedge / Pasture Demand</h3>
+                    <p class="calc-card-sub">Required daily pasture growth to sustain herd DMI.</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="graz-cows">No. of Cows</label>
+                    <input type="number" id="graz-cows" class="tk-input" step="1" min="1" value="180" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="graz-dmi">Pasture DMI / Cow <span class="tk-unit">(kg DM/d)</span></label>
+                    <input type="number" id="graz-dmi" class="tk-input" step="0.5" min="0" value="16" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="graz-area">Grazing Area <span class="tk-unit">(ha)</span></label>
+                    <input type="number" id="graz-area" class="tk-input" step="0.5" min="0.1" value="60" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Daily Growth Required</span>
+                    <span class="result-value" id="out-graz-demand">--</span>
+                    <span class="result-sub">kg DM/ha/day</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Total Herd Demand</span>
+                    <span class="result-value" id="out-graz-total">--</span>
+                    <span class="result-sub">kg DM/day</span>
+                  </div>
+                </div>
+                <details class="formula-details">
+                  <summary>Formula</summary>
+                  <div class="formula-body">
+                    <p><code>Daily Growth Required (kg DM/ha) = (No. of Cows &times; DMI) / Grazing Area (ha)</code></p>
+                  </div>
+                </details>
+              </article>
             </div>
-          </article>
+          </section>
+
+          <!-- ==================== MODULE 4: WATER INTAKE ==================== -->
+          <section class="module-panel" id="panel-water" role="tabpanel">
+            <div class="module-header">
+              <div>
+                <p class="module-kicker">Module 04</p>
+                <h2 class="module-title">Water Intake Calculators</h2>
+                <p class="module-desc">Predict lactating cow free water intake (Murphy et al., 1983) and audit calf water-to-feed ratios.</p>
+              </div>
+            </div>
+
+            <div class="calc-two-col">
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">Murphy et al. (1983) Free Water Intake</h3>
+                    <p class="calc-card-sub">Daily drinking water estimate per lactating cow.</p>
+                  </div>
+                  <div class="calc-card-actions">
+                    <button type="button" class="toolkit-btn toolkit-btn--sm" data-copy-target="summary-water">Copy</button>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="wat-dmi">DMI <span class="tk-unit">(kg/d)</span></label>
+                    <input type="number" id="wat-dmi" class="tk-input" step="0.1" min="0" value="23.5" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="wat-fcm">4% FCM <span class="tk-unit">(kg/d)</span></label>
+                    <input type="number" id="wat-fcm" class="tk-input" step="0.5" min="0" value="34.5" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="wat-na">Sodium (Na) Intake <span class="tk-unit">(g/d)</span></label>
+                    <input type="number" id="wat-na" class="tk-input" step="1" min="0" value="45" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="wat-tmin">Min Ambient Temp (T<sub>min</sub>) <span class="tk-unit">(&deg;C)</span></label>
+                    <input type="number" id="wat-tmin" class="tk-input" step="0.5" value="18" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="wat-cows">Group Size <span class="tk-unit">(cows)</span></label>
+                    <input type="number" id="wat-cows" class="tk-input" step="1" min="1" value="100" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Free Water Intake / Cow</span>
+                    <span class="result-value" id="out-fwi">--</span>
+                    <span class="result-sub">L/cow/day</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Group Daily Demand</span>
+                    <span class="result-value" id="out-fwi-group">--</span>
+                    <span class="result-sub">L/day total</span>
+                  </div>
+                </div>
+                <div id="summary-water" class="sr-only"></div>
+                <details class="formula-details">
+                  <summary>Murphy et al. (1983) Formula</summary>
+                  <div class="formula-body">
+                    <p><code>FWI (L/d) = 16.0 + (1.58 &times; DMI) + (0.90 &times; FCM) + (0.05 &times; Na_g/d) + (1.20 &times; T_min_&deg;C)</code></p>
+                  </div>
+                </details>
+              </article>
+
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">Calf Water-to-Feed Ratio Checker</h3>
+                    <p class="calc-card-sub">Targets: <strong>2:1</strong> pre-weaning, <strong>4:1</strong> post-weaning (kg basis).</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="calf-stage">Weaning Stage</label>
+                    <select id="calf-stage" class="tk-select" data-persist>
+                      <option value="pre">Pre-weaning (target 2:1)</option>
+                      <option value="post">Post-weaning (target 4:1)</option>
+                    </select>
+                  </div>
+                  <div class="tk-field">
+                    <label for="calf-water">Actual Water Intake <span class="tk-unit">(kg or L/d)</span></label>
+                    <input type="number" id="calf-water" class="tk-input" step="0.1" min="0" value="4.2" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="calf-dm">Starter / Feed DM <span class="tk-unit">(kg DM/d)</span></label>
+                    <input type="number" id="calf-dm" class="tk-input" step="0.1" min="0.05" value="2.0" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Actual Ratio</span>
+                    <span class="result-value" id="out-calf-ratio">--</span>
+                    <span class="result-sub" id="out-calf-target-sub">Target water:feed</span>
+                    <span class="status-badge status-neutral" id="badge-calf-ratio">--</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Target Water Volume</span>
+                    <span class="result-value" id="out-calf-water-target">--</span>
+                    <span class="result-sub">L/calf/day minimum</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== MODULE 5: HEAT STRESS & COOLING ==================== -->
+          <section class="module-panel" id="panel-heat" role="tabpanel">
+            <div class="module-header">
+              <div>
+                <p class="module-kicker">Module 05</p>
+                <h2 class="module-title">Heat Stress &amp; Cooling Calculators</h2>
+                <p class="module-desc">Monitor barn Temperature-Humidity Index (THI) thresholds and size feed-lane soaker lines.</p>
+              </div>
+            </div>
+
+            <div class="calc-two-col">
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">Temperature-Humidity Index (THI)</h3>
+                    <p class="calc-card-sub">Air temperature (&deg;C) and relative humidity (%).</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="thi-temp">Air Temperature <span class="tk-unit">(&deg;C)</span></label>
+                    <input type="number" id="thi-temp" class="tk-input" step="0.5" value="28" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="thi-rh">Relative Humidity <span class="tk-unit">(%)</span></label>
+                    <input type="number" id="thi-rh" class="tk-input" step="1" min="0" max="100" value="65" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Calculated THI</span>
+                    <span class="result-value" id="out-thi">--</span>
+                    <span class="result-sub" id="out-thi-f">Fahrenheit equiv.</span>
+                    <span class="status-badge status-neutral" id="badge-thi">--</span>
+                  </div>
+                </div>
+                <div id="alert-thi" class="alert-strip">Enter temperature and humidity to inspect threshold status.</div>
+                <details class="formula-details">
+                  <summary>THI Formula &amp; Thresholds</summary>
+                  <div class="formula-body">
+                    <p><code>THI = (1.8&times;T + 32) &minus; [(0.55 &minus; 0.0055&times;RH) &times; (1.8&times;T + 32 &minus; 58)]</code></p>
+                    <ul>
+                      <li><strong>THI &ge; 68:</strong> Milk yield begins declining.</li>
+                      <li><strong>THI &gt; 70:</strong> Pregnancy rate drops.</li>
+                      <li><strong>THI &ge; 75:</strong> Switch from misters to feed-lane soakers.</li>
+                    </ul>
+                  </div>
+                </details>
+              </article>
+
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">Feed-Lane Soaker Nozzle Calculator</h3>
+                    <p class="calc-card-sub">120&deg; overlapping spray pattern at 7.5&ndash;8 ft spacing, &ge; 1.3 L/min per nozzle.</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="soak-len">Feed Lane Length <span class="tk-unit">(ft)</span></label>
+                    <input type="number" id="soak-len" class="tk-input" step="1" min="1" value="150" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="soak-flow">Flow per Nozzle <span class="tk-unit">(L/min, target &ge; 1.3)</span></label>
+                    <input type="number" id="soak-flow" class="tk-input" step="0.1" min="0.1" value="1.3" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Number of Nozzles</span>
+                    <span class="result-value" id="out-soak-nozzles">--</span>
+                    <span class="result-sub" id="out-soak-raw">Length (ft) / 7.5</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Total Required Flow</span>
+                    <span class="result-value" id="out-soak-total">--</span>
+                    <span class="result-sub" id="out-soak-len-m">L/min</span>
+                    <span class="status-badge status-neutral" id="badge-soak">--</span>
+                  </div>
+                </div>
+                <details class="formula-details">
+                  <summary>Formula &amp; Spacing Note</summary>
+                  <div class="formula-body">
+                    <p><code>Nozzles = Feed Lane Length (ft) / 7.5</code> (rounded up to whole nozzles for coverage).</p>
+                    <p>Target &ge; 1.3 L/min per nozzle with 7.5&ndash;8 ft spacing for 120&deg; overlapping spray patterns.</p>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== MODULE 6: COMFORT, LAMENESS & FOOTBATH ==================== -->
+          <section class="module-panel" id="panel-comfort" role="tabpanel">
+            <div class="module-header">
+              <div>
+                <p class="module-kicker">Module 06</p>
+                <h2 class="module-title">Cow Comfort, Lameness &amp; Footbath Calculators</h2>
+                <p class="module-desc">Track CCI, SSI, lameness incidence, and print wall-ready footbath mixing recipes.</p>
+              </div>
+            </div>
+
+            <div class="calc-two-col">
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">CCI &amp; Stall Standing Index (SSI)</h3>
+                    <p class="calc-card-sub">CCI: 1 hr post-milking (&gt; 85%). SSI: ~2 hrs pre-milking (&le; 20%).</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="cci-lying">Cows Lying in Stalls <span class="tk-unit">(count)</span></label>
+                    <input type="number" id="cci-lying" class="tk-input" step="1" min="0" value="78" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="cci-standing">Cows Standing in Stalls <span class="tk-unit">(count)</span></label>
+                    <input type="number" id="cci-standing" class="tk-input" step="1" min="0" value="12" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Cow Comfort Index (CCI)</span>
+                    <span class="result-value" id="out-cci">--</span>
+                    <span class="result-sub">Goal &gt; 85%</span>
+                    <span class="status-badge status-neutral" id="badge-cci">--</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Stall Standing Index (SSI)</span>
+                    <span class="result-value" id="out-ssi">--</span>
+                    <span class="result-sub">Risk &gt; 20%</span>
+                    <span class="status-badge status-neutral" id="badge-ssi">--</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">Lameness Incidence Rate</h3>
+                    <p class="calc-card-sub">New lame cases from previously non-lame cows over a scoring interval.</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="lam-new">Newly Lame Cows <span class="tk-unit">(count)</span></label>
+                    <input type="number" id="lam-new" class="tk-input" step="1" min="0" value="4" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="lam-atrisk">Previously Non-Lame <span class="tk-unit">(at-risk)</span></label>
+                    <input type="number" id="lam-atrisk" class="tk-input" step="1" min="1" value="160" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="lam-days">Scoring Interval <span class="tk-unit">(days)</span></label>
+                    <input type="number" id="lam-days" class="tk-input" step="1" min="1" value="14" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Interval Incidence</span>
+                    <span class="result-value" id="out-lam-inc">--</span>
+                    <span class="result-sub" id="out-lam-sub">per 14 days</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Annualized Rate</span>
+                    <span class="result-value" id="out-lam-annual">--</span>
+                    <span class="result-sub">cases / 100 cows / yr</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Footbath Volume & Mixing Recipe -->
+            <article class="calc-card" id="card-footbath">
+              <div class="calc-card-head">
+                <div>
+                  <h3 class="calc-card-title">Footbath Volume &amp; Chemical Dose Calculator</h3>
+                  <p class="calc-card-sub">Recommended bath: &ge; 3.0 m long, 1.1&ndash;1.8 m wide, 10 cm (0.10 m) solution depth.</p>
+                </div>
+                <div class="calc-card-actions">
+                  <button type="button" class="toolkit-btn toolkit-btn--sm" data-copy-target="summary-footbath">Copy Recipe</button>
+                  <button type="button" class="toolkit-btn toolkit-btn--primary toolkit-btn--sm" data-print-card="card-footbath">Print Wall Mixing Recipe</button>
+                </div>
+              </div>
+
+              <div class="tk-form-grid">
+                <div class="tk-field">
+                  <label for="fb-len">Length <span class="tk-unit">(m)</span></label>
+                  <input type="number" id="fb-len" class="tk-input" step="0.1" min="0.1" value="3.2" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="fb-wid">Width <span class="tk-unit">(m)</span></label>
+                  <input type="number" id="fb-wid" class="tk-input" step="0.1" min="0.1" value="1.2" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="fb-depth">Solution Depth <span class="tk-unit">(m, 0.10 = 10 cm)</span></label>
+                  <input type="number" id="fb-depth" class="tk-input" step="0.01" min="0.01" value="0.10" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="fb-conc">Target Concentration <span class="tk-unit">(%)</span></label>
+                  <input type="number" id="fb-conc" class="tk-input" step="0.1" min="0" max="100" value="5" data-persist>
+                </div>
+                <div class="tk-field">
+                  <label for="fb-chem">Chemical Label</label>
+                  <input type="text" id="fb-chem" class="tk-input" value="Copper Sulfate" data-persist style="font-family:var(--font-sans);">
+                </div>
+              </div>
+
+              <div class="recipe-box">
+                <h4>Footbath Wall Mixing Recipe &mdash; <span id="fb-recipe-chem">Copper Sulfate</span></h4>
+                <ul class="recipe-list">
+                  <li><span>Total Footbath Solution Volume</span><strong id="out-fb-vol">--</strong></li>
+                  <li><span>Chemical Mass / Volume (<span id="out-fb-conc-lbl">5%</span>)</span><strong id="out-fb-chem">--</strong></li>
+                  <li><span>Clean Water Volume to Add</span><strong id="out-fb-water">--</strong></li>
+                  <li><span>Dimension Check (&ge;3 m L, 1.1&ndash;1.8 m W, 10 cm D)</span><span class="status-badge status-neutral" id="badge-fb-dims" style="margin-top:0;">--</span></li>
+                </ul>
+              </div>
+              <div id="alert-fb-dims" class="alert-strip" style="display:none;"></div>
+              <div id="summary-footbath" class="sr-only"></div>
+            </article>
+          </section>
+
+          <!-- ==================== MODULE 7: REPRODUCTION & HERD ==================== -->
+          <section class="module-panel" id="panel-repro" role="tabpanel">
+            <div class="module-header">
+              <div>
+                <p class="module-kicker">Module 07</p>
+                <h2 class="module-title">Reproduction &amp; Herd Monitoring Metrics</h2>
+                <p class="module-desc">Evaluate 21-day submission, conception, pregnancy rate, and in-calf milestones.</p>
+              </div>
+            </div>
+
+            <div class="calc-two-col">
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">IR, P/AI &amp; 21-Day Pregnancy Rate</h3>
+                    <p class="calc-card-sub">Goals: IR &gt; 60%, 21-day PR &gt; 25%.</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="rep-vwp">VWP Setting <span class="tk-unit">(days)</span></label>
+                    <select id="rep-vwp" class="tk-select" data-persist>
+                      <option value="50">50-day VWP</option>
+                      <option value="60" selected>60-day VWP</option>
+                    </select>
+                  </div>
+                  <div class="tk-field">
+                    <label for="rep-elig">Eligible Cows (21d) <span class="tk-unit">(count)</span></label>
+                    <input type="number" id="rep-elig" class="tk-input" step="1" min="1" value="120" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="rep-ins">Inseminated (21d) <span class="tk-unit">(count)</span></label>
+                    <input type="number" id="rep-ins" class="tk-input" step="1" min="0" value="78" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="rep-preg">Confirmed Pregnant <span class="tk-unit">(count)</span></label>
+                    <input type="number" id="rep-preg" class="tk-input" step="1" min="0" value="33" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="rep-diag-dim">Diagnosis Timing <span class="tk-unit">(days post-AI)</span></label>
+                    <input type="number" id="rep-diag-dim" class="tk-input" step="1" min="1" value="32" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box">
+                    <span class="result-label">Insemination Risk (IR)</span>
+                    <span class="result-value" id="out-rep-ir">--</span>
+                    <span class="result-sub">Goal &gt; 60%</span>
+                    <span class="status-badge status-neutral" id="badge-rep-ir">--</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Pregnancy per AI (P/AI)</span>
+                    <span class="result-value" id="out-rep-pai">--</span>
+                    <span class="result-sub" id="out-rep-diag-sub">at 32 d post-AI</span>
+                  </div>
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">21-Day Pregnancy Rate</span>
+                    <span class="result-value" id="out-rep-pr">--</span>
+                    <span class="result-sub">Goal &gt; 25%</span>
+                    <span class="status-badge status-neutral" id="badge-rep-pr">--</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">100 / 200 / 300-Day In-Calf Rates</h3>
+                    <p class="calc-card-sub">Track cumulative pregnancy progress across lactation.</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="ic100-elig">100 DIM Eligible</label>
+                    <input type="number" id="ic100-elig" class="tk-input" step="1" min="1" value="100" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="ic100-preg">Pregnant by 100 DIM</label>
+                    <input type="number" id="ic100-preg" class="tk-input" step="1" min="0" value="44" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="ic200-elig">200 DIM Eligible</label>
+                    <input type="number" id="ic200-elig" class="tk-input" step="1" min="1" value="100" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="ic200-preg">Pregnant by 200 DIM</label>
+                    <input type="number" id="ic200-preg" class="tk-input" step="1" min="0" value="78" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="ic300-elig">300 DIM Eligible</label>
+                    <input type="number" id="ic300-elig" class="tk-input" step="1" min="1" value="100" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="ic300-preg">Pregnant by 300 DIM</label>
+                    <input type="number" id="ic300-preg" class="tk-input" step="1" min="0" value="89" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box">
+                    <span class="result-label">100-Day In-Calf</span>
+                    <span class="result-value" id="out-ic100">--</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">200-Day In-Calf</span>
+                    <span class="result-value" id="out-ic200">--</span>
+                  </div>
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">300-Day In-Calf</span>
+                    <span class="result-value" id="out-ic300">--</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================== MODULE 8: PARLOR & CALF COLD ==================== -->
+          <section class="module-panel" id="panel-parlor" role="tabpanel">
+            <div class="module-header">
+              <div>
+                <p class="module-kicker">Module 08</p>
+                <h2 class="module-title">Parlor Throughput &amp; Calf Cold-Weather Calculators</h2>
+                <p class="module-desc">Measure cows milked per hour and compute extra energy required for cold-stressed calves.</p>
+              </div>
+            </div>
+
+            <div class="calc-two-col">
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">Milking Time Throughput</h3>
+                    <p class="calc-card-sub">First cow entrance to last cow exit.</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="par-cows">Cows Milked <span class="tk-unit">(count)</span></label>
+                    <input type="number" id="par-cows" class="tk-input" step="1" min="0" value="320" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="par-hours">Total Milking Time <span class="tk-unit">(hours)</span></label>
+                    <input type="number" id="par-hours" class="tk-input" step="0.1" min="0.1" value="2.5" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Throughput</span>
+                    <span class="result-value" id="out-par-rate">--</span>
+                    <span class="result-sub">cows/hr</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Minutes per 100 Cows</span>
+                    <span class="result-value" id="out-par-min100">--</span>
+                    <span class="result-sub">min / 100 cows</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="calc-card">
+                <div class="calc-card-head">
+                  <div>
+                    <h3 class="calc-card-title">Calf Cold-Weather Energy Adjustment</h3>
+                    <p class="calc-card-sub">Default lower critical temp (T<sub>critical</sub>): 15&ndash;20 &deg;C.</p>
+                  </div>
+                </div>
+                <div class="tk-form-grid">
+                  <div class="tk-field">
+                    <label for="cold-bw">Calf Bodyweight <span class="tk-unit">(kg)</span></label>
+                    <input type="number" id="cold-bw" class="tk-input" step="1" min="1" value="45" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="cold-tcrit">T<sub>critical</sub> <span class="tk-unit">(&deg;C, 15&ndash;20)</span></label>
+                    <input type="number" id="cold-tcrit" class="tk-input" step="0.5" value="15" data-persist>
+                  </div>
+                  <div class="tk-field">
+                    <label for="cold-tamb">T<sub>ambient</sub> <span class="tk-unit">(&deg;C)</span></label>
+                    <input type="number" id="cold-tamb" class="tk-input" step="0.5" value="4" data-persist>
+                  </div>
+                </div>
+                <div class="result-grid">
+                  <div class="result-box result-box--primary">
+                    <span class="result-label">Extra ME Required</span>
+                    <span class="result-value" id="out-cold-me">--</span>
+                    <span class="result-sub">Mcal/day</span>
+                  </div>
+                  <div class="result-box">
+                    <span class="result-label">Extra NE Required</span>
+                    <span class="result-value" id="out-cold-ne">--</span>
+                    <span class="result-sub">Mcal/day</span>
+                  </div>
+                </div>
+                <details class="formula-details">
+                  <summary>Cold-Stress Formulas</summary>
+                  <div class="formula-body">
+                    <p><code>Extra ME (Mcal/d) = BW^0.75 &times; 0.0027 &times; (T_critical &minus; T_ambient)</code></p>
+                    <p><code>Extra NE (Mcal/d) = BW^0.75 &times; 0.00215 &times; (T_critical &minus; T_ambient)</code></p>
+                    <p>Returns <strong>0</strong> when <code>T_ambient &ge; T_critical</code>.</p>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </section>
+
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Unified Kukaf Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <div class="footer-brand footer-brand--logo">
@@ -224,6 +1278,9 @@
     </div>
   </footer>
 
+  <div class="tk-toast" id="tk-toast" role="status" aria-live="polite"></div>
+
   <script src="../assets/js/main.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

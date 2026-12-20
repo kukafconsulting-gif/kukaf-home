@@ -1,0 +1,808 @@
+/* ==========================================================================
+   Kukaf Tools — Dairy Farm Management Toolkit
+   Pure CSS3, mobile-first, high-contrast barn-friendly UI + Print Styles
+   Extends Warm Biophilic Editorial tokens from ../assets/css/style.css
+   ========================================================================== */
+
+:root {
+  --tk-green-bg: #E1F2EB;
+  --tk-green-border: #1A6B4C;
+  --tk-green-text: #104833;
+  --tk-amber-bg: #FBF1DF;
+  --tk-amber-border: #B57614;
+  --tk-amber-text: #6E4505;
+  --tk-red-bg: #FBE6E2;
+  --tk-red-border: #A93829;
+  --tk-red-text: #7A2318;
+  --tk-neutral-bg: #ECE5D8;
+  --tk-neutral-border: #C7B9A4;
+  --tk-neutral-text: #4F433C;
+  --tk-input-bg: #FFFFFF;
+}
+
+/* Toolkit Shell Layout */
+.toolkit-hero {
+  padding: 2.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: linear-gradient(180deg, rgba(252, 251, 247, 0.85) 0%, rgba(246, 242, 234, 0.4) 100%);
+}
+
+.toolkit-hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.toolkit-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin: 0.25rem 0 0.55rem;
+}
+
+.toolkit-lead {
+  font-size: 1.04rem;
+  color: var(--ink-muted);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.toolkit-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.toolkit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.toolkit-btn:hover {
+  background: var(--bg-tint);
+  border-color: var(--ink-muted);
+}
+
+.toolkit-btn--primary {
+  background: var(--brand-teal);
+  border-color: var(--brand-teal);
+  color: var(--bg-surface);
+}
+
+.toolkit-btn--primary:hover {
+  background: var(--brand-teal-hover);
+  border-color: var(--brand-teal-hover);
+  color: var(--bg-surface);
+}
+
+.toolkit-btn--sm {
+  padding: 0.42rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* Main Workspace: Sidebar + Panel */
+.toolkit-workspace {
+  padding: 1.75rem 0 3.5rem;
+}
+
+.toolkit-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* Sidebar Navigation */
+.toolkit-nav {
+  position: sticky;
+  top: 86px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.toolkit-nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding: 0.25rem 0.65rem 0.55rem;
+  border-bottom: 1px solid var(--border-hairline);
+  margin: 0 0 0.45rem;
+}
+
+.toolkit-tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.toolkit-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.toolkit-tab:hover {
+  background: var(--bg-tint);
+  color: var(--ink-primary);
+}
+
+.toolkit-tab.is-active {
+  background: var(--brand-teal);
+  color: var(--bg-surface);
+  border-color: var(--brand-teal);
+}
+
+.toolkit-tab-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  background: rgba(36, 27, 23, 0.08);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.toolkit-tab.is-active .toolkit-tab-num {
+  background: rgba(252, 251, 247, 0.2);
+  color: var(--bg-surface);
+}
+
+.toolkit-nav-note {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px dashed var(--border-strong);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+/* Module Panels */
+.module-panel {
+  display: none;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.module-panel.is-active {
+  display: flex;
+}
+
+.module-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--border-hairline);
+}
+
+.module-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent-terracotta);
+  font-weight: 500;
+  margin: 0 0 0.2rem;
+}
+
+.module-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.module-desc {
+  margin: 0.35rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+/* Calculator Card */
+.calc-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.calc-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.calc-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.calc-card-sub {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin: 0.2rem 0 0;
+}
+
+.calc-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.calc-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* Form Controls — High Contrast Barn Friendly */
+.tk-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.tk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.tk-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.tk-unit {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.tk-input,
+.tk-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.52rem 0.75rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--tk-input-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tk-input:focus,
+.tk-select:focus {
+  outline: none;
+  border-color: var(--brand-teal);
+  box-shadow: 0 0 0 3px rgba(22, 78, 74, 0.15);
+}
+
+.tk-input.is-invalid {
+  border-color: var(--tk-red-border);
+  background: var(--tk-red-bg);
+}
+
+.tk-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Segmented Sub-tabs */
+.seg-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tint);
+  margin-bottom: 1rem;
+}
+
+.seg-tab {
+  padding: 0.4rem 0.8rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg-tab.is-active {
+  background: var(--bg-surface);
+  color: var(--brand-teal);
+  box-shadow: 0 1px 3px rgba(36, 27, 23, 0.12);
+}
+
+/* Output Result Boxes */
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.result-box {
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.result-box--primary {
+  background: var(--brand-teal-soft);
+  border-color: var(--brand-teal);
+}
+
+.result-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.result-value {
+  font-family: var(--font-mono);
+  font-size: 1.48rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-box--primary .result-value {
+  color: var(--brand-teal);
+}
+
+.result-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  width: fit-content;
+  margin-top: 0.35rem;
+}
+
+.status-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-green {
+  background: var(--tk-green-bg);
+  border-color: var(--tk-green-border);
+  color: var(--tk-green-text);
+}
+
+.status-amber {
+  background: var(--tk-amber-bg);
+  border-color: var(--tk-amber-border);
+  color: var(--tk-amber-text);
+}
+
+.status-red {
+  background: var(--tk-red-bg);
+  border-color: var(--tk-red-border);
+  color: var(--tk-red-text);
+}
+
+.status-neutral {
+  background: var(--tk-neutral-bg);
+  border-color: var(--tk-neutral-border);
+  color: var(--tk-neutral-text);
+}
+
+/* Validation Alert Strip */
+.validation-msg {
+  margin-top: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--tk-red-bg);
+  border: 1px solid var(--tk-red-border);
+  color: var(--tk-red-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+/* Alert Callout Banner (e.g., THI thresholds) */
+.alert-strip {
+  margin-top: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--border-strong);
+  background: var(--bg-canvas);
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.alert-strip.is-green {
+  background: var(--tk-green-bg);
+  border-left-color: var(--tk-green-border);
+  color: var(--tk-green-text);
+}
+
+.alert-strip.is-amber {
+  background: var(--tk-amber-bg);
+  border-left-color: var(--tk-amber-border);
+  color: var(--tk-amber-text);
+}
+
+.alert-strip.is-red {
+  background: var(--tk-red-bg);
+  border-left-color: var(--tk-red-border);
+  color: var(--tk-red-text);
+}
+
+/* Reference & PSPS Tables */
+.tk-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 0.75rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.tk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: var(--bg-surface);
+}
+
+.tk-table th,
+.tk-table td {
+  padding: 0.58rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.tk-table th {
+  background: var(--bg-tint);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.tk-table td.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* PSPS 10-Sample Matrix */
+.psps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.psps-grid .tk-input {
+  min-height: 38px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+/* Recipe Output Card */
+.recipe-box {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border: 2px solid var(--brand-teal);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+}
+
+.recipe-box h4 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  margin: 0 0 0.55rem;
+  color: var(--brand-teal);
+}
+
+.recipe-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.recipe-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px dashed var(--border-hairline);
+  font-size: 0.95rem;
+}
+
+.recipe-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.recipe-list strong {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+/* Formula & Threshold Accordion */
+.formula-details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 0.65rem;
+}
+
+.formula-details summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand-teal);
+  user-select: none;
+  list-style-position: inside;
+}
+
+.formula-details summary:hover {
+  color: var(--brand-teal-hover);
+}
+
+.formula-body {
+  margin-top: 0.55rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--bg-canvas);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+.formula-body code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  background: var(--bg-tint);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  color: var(--ink-primary);
+}
+
+/* Toast Notification */
+.tk-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 999;
+  background: var(--ink-primary);
+  color: var(--bg-surface);
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.tk-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Print Footer Stamp (hidden on screen) */
+.print-only-header {
+  display: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .toolkit-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .toolkit-nav {
+    position: static;
+    padding: 0.65rem;
+  }
+
+  .toolkit-tab-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.2rem;
+  }
+
+  .toolkit-tab {
+    width: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .toolkit-nav-note {
+    display: none;
+  }
+
+  .calc-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .psps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calc-card {
+    padding: 1rem;
+  }
+}
+
+/* Print-Friendly Wall Mixing Recipes & Reference Sheets */
+@media print {
+  .site-masthead,
+  .site-footer,
+  .toolkit-nav,
+  .toolkit-hero-actions,
+  .calc-card-actions,
+  .formula-details,
+  .tk-toast,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .toolkit-hero {
+    padding: 0 0 0.5rem;
+    border-bottom: 2px solid #000;
+  }
+
+  .toolkit-grid {
+    display: block;
+  }
+
+  .print-only-header {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 9pt;
+    color: #333;
+    margin-bottom: 0.5rem;
+  }
+
+  .module-panel {
+    display: none !important;
+  }
+
+  .module-panel.is-active {
+    display: block !important;
+  }
+
+  .calc-card {
+    border: 1.5px solid #222;
+    box-shadow: none;
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    padding: 0.85rem;
+  }
+
+  body.print-single-card .calc-card {
+    display: none !important;
+  }
+
+  body.print-single-card .calc-card.is-print-target {
+    display: block !important;
+    border: 2.5px solid #000;
+    padding: 1.25rem;
+  }
+
+  .tk-input,
+  .tk-select {
+    border: 1px solid #999;
+    min-height: 30px;
+    padding: 0.2rem 0.4rem;
+  }
+
+  .result-box,
+  .recipe-box {
+    border-color: #000 !important;
+    background: #FFF !important;
+  }
+}
