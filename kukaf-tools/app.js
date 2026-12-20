@@ -9,43 +9,150 @@
   const STORAGE_KEY = "kukaf_dairy_toolkit_v1";
 
   const GCONV_DATA = {
+    area: {
+      name: "area",
+      defaultLeft: "m2",
+      defaultRight: "ha",
+      units: {
+        m2:   { label: "Square metre (m²)",      toBase: 1 },
+        km2:  { label: "Square kilometre (km²)", toBase: 1e6 },
+        cm2:  { label: "Square centimetre (cm²)", toBase: 1e-4 },
+        ha:   { label: "Hectare (ha)",           toBase: 10000 },
+        ac:   { label: "Acre (ac)",              toBase: 4046.8564224 },
+        ft2:  { label: "Square foot (ft²)",      toBase: 0.09290304 },
+        in2:  { label: "Square inch (in²)",      toBase: 0.00064516 },
+        mi2:  { label: "Square mile (mi²)",      toBase: 2589988.110336 }
+      }
+    },
+    data_transfer: {
+      name: "data transfer rate",
+      defaultLeft: "Mbps",
+      defaultRight: "MBps",
+      units: {
+        bps:  { label: "Bit per second (bps)",       toBase: 1 },
+        kbps: { label: "Kilobit per second (kbps)",  toBase: 1e3 },
+        Mbps: { label: "Megabit per second (Mbps)",  toBase: 1e6 },
+        Gbps: { label: "Gigabit per second (Gbps)",  toBase: 1e9 },
+        kBps: { label: "Kilobyte per second (kB/s)", toBase: 8e3 },
+        MBps: { label: "Megabyte per second (MB/s)", toBase: 8e6 },
+        GBps: { label: "Gigabyte per second (GB/s)", toBase: 8e9 }
+      }
+    },
+    digital_storage: {
+      name: "digital storage",
+      defaultLeft: "GB",
+      defaultRight: "MB",
+      units: {
+        bit: { label: "Bit",          toBase: 0.125 },
+        B:   { label: "Byte (B)",     toBase: 1 },
+        KB:  { label: "Kilobyte (KB)", toBase: 1e3 },
+        MB:  { label: "Megabyte (MB)", toBase: 1e6 },
+        GB:  { label: "Gigabyte (GB)", toBase: 1e9 },
+        TB:  { label: "Terabyte (TB)", toBase: 1e12 },
+        PB:  { label: "Petabyte (PB)", toBase: 1e15 }
+      }
+    },
+    energy: {
+      name: "energy",
+      defaultLeft: "MJ",
+      defaultRight: "Mcal",
+      units: {
+        J:    { label: "Joule (J)",             toBase: 1 },
+        kJ:   { label: "Kilojoule (kJ)",        toBase: 1e3 },
+        MJ:   { label: "Megajoule (MJ)",        toBase: 1e6 },
+        cal:  { label: "Gram calorie (cal)",    toBase: 4.184 },
+        kcal: { label: "Kilocalorie (kcal)",    toBase: 4184 },
+        Mcal: { label: "Megacalorie (Mcal)",    toBase: 4.184e6 },
+        Wh:   { label: "Watt hour (Wh)",        toBase: 3600 },
+        kWh:  { label: "Kilowatt hour (kWh)",   toBase: 3.6e6 },
+        BTU:  { label: "BTU",                   toBase: 1055.05585262 }
+      }
+    },
+    frequency: {
+      name: "frequency",
+      defaultLeft: "Hz",
+      defaultRight: "kHz",
+      units: {
+        Hz:  { label: "Hertz (Hz)",      toBase: 1 },
+        kHz: { label: "Kilohertz (kHz)", toBase: 1e3 },
+        MHz: { label: "Megahertz (MHz)", toBase: 1e6 },
+        GHz: { label: "Gigahertz (GHz)", toBase: 1e9 }
+      }
+    },
+    fuel_economy: {
+      name: "fuel economy",
+      defaultLeft: "kmL",
+      defaultRight: "L100km",
+      units: {
+        kmL:    { label: "Kilometre per litre (km/L)" },
+        L100km: { label: "Litre per 100 km (L/100 km)" },
+        mpgUS:  { label: "Miles per US gallon (mpg)" },
+        mpgUK:  { label: "Miles per UK gallon (imp. mpg)" }
+      }
+    },
     length: {
       name: "length",
       defaultLeft: "m",
       defaultRight: "cm",
-      baseUnit: "m",
       units: {
-        m:  { label: "Metre (m)",      toBase: 1 },
+        m:  { label: "Metre (m)",       toBase: 1 },
         cm: { label: "Centimetre (cm)", toBase: 0.01 },
         mm: { label: "Millimetre (mm)", toBase: 0.001 },
         km: { label: "Kilometre (km)",  toBase: 1000 },
         in: { label: "Inch (in)",       toBase: 0.0254 },
-        ft: { label: "Foot (ft)",       toBase: 0.3048 }
+        ft: { label: "Foot (ft)",       toBase: 0.3048 },
+        yd: { label: "Yard (yd)",       toBase: 0.9144 },
+        mi: { label: "Mile (mi)",       toBase: 1609.344 }
       }
     },
-    weight: {
+    mass: {
       name: "mass",
       defaultLeft: "kg",
       defaultRight: "lb",
-      baseUnit: "kg",
       units: {
-        kg: { label: "Kilogram (kg)", toBase: 1 },
-        g:  { label: "Gram (g)",      toBase: 0.001 },
+        kg: { label: "Kilogram (kg)",    toBase: 1 },
+        g:  { label: "Gram (g)",         toBase: 0.001 },
+        mg: { label: "Milligram (mg)",   toBase: 1e-6 },
         t:  { label: "Metric tonne (t)", toBase: 1000 },
-        lb: { label: "Pound (lb)",    toBase: 0.45359237 },
-        oz: { label: "Ounce (oz)",    toBase: 0.028349523125 }
+        lb: { label: "Pound (lb)",       toBase: 0.45359237 },
+        oz: { label: "Ounce (oz)",       toBase: 0.028349523125 }
       }
     },
-    volume: {
-      name: "volume",
-      defaultLeft: "L",
-      defaultRight: "gal",
-      baseUnit: "L",
+    plane_angle: {
+      name: "plane angle",
+      defaultLeft: "deg",
+      defaultRight: "rad",
       units: {
-        L:   { label: "Litre (L)",         toBase: 1 },
-        mL:  { label: "Millilitre (mL)",   toBase: 0.001 },
-        m3:  { label: "Cubic metre (m³)",  toBase: 1000 },
-        gal: { label: "US gallon (gal)",   toBase: 3.785411784 }
+        deg:  { label: "Degree (°)",        toBase: 1 },
+        rad:  { label: "Radian (rad)",      toBase: 180 / Math.PI },
+        grad: { label: "Gradian (grad)",    toBase: 0.9 },
+        min:  { label: "Minute of arc (′)", toBase: 1 / 60 },
+        sec:  { label: "Second of arc (″)", toBase: 1 / 3600 }
+      }
+    },
+    pressure: {
+      name: "pressure",
+      defaultLeft: "kPa",
+      defaultRight: "psi",
+      units: {
+        Pa:   { label: "Pascal (Pa)",     toBase: 1 },
+        kPa:  { label: "Kilopascal (kPa)", toBase: 1000 },
+        bar:  { label: "Bar",             toBase: 100000 },
+        psi:  { label: "PSI (lbf/in²)",   toBase: 6894.757293168 },
+        atm:  { label: "Atmosphere (atm)", toBase: 101325 },
+        mmHg: { label: "mmHg (torr)",     toBase: 133.322387415 }
+      }
+    },
+    speed: {
+      name: "speed",
+      defaultLeft: "kmh",
+      defaultRight: "ms",
+      units: {
+        ms:  { label: "Metre per second (m/s)",     toBase: 1 },
+        kmh: { label: "Kilometre per hour (km/h)",  toBase: 1 / 3.6 },
+        mph: { label: "Mile per hour (mph)",        toBase: 0.44704 },
+        fps: { label: "Foot per second (ft/s)",     toBase: 0.3048 },
+        kn:  { label: "Knot (kn)",                  toBase: 0.514444444444 }
       }
     },
     temperature: {
@@ -56,6 +163,34 @@
         C: { label: "Celsius (°C)" },
         F: { label: "Fahrenheit (°F)" },
         K: { label: "Kelvin (K)" }
+      }
+    },
+    time: {
+      name: "time",
+      defaultLeft: "hr",
+      defaultRight: "min",
+      units: {
+        ms:  { label: "Millisecond (ms)", toBase: 0.001 },
+        s:   { label: "Second (s)",       toBase: 1 },
+        min: { label: "Minute (min)",     toBase: 60 },
+        hr:  { label: "Hour (hr)",        toBase: 3600 },
+        day: { label: "Day (d)",          toBase: 86400 },
+        wk:  { label: "Week (wk)",        toBase: 604800 },
+        yr:  { label: "Year (365 d)",     toBase: 31536000 }
+      }
+    },
+    volume: {
+      name: "volume",
+      defaultLeft: "L",
+      defaultRight: "gal",
+      units: {
+        L:   { label: "Litre (L)",        toBase: 1 },
+        mL:  { label: "Millilitre (mL)",  toBase: 0.001 },
+        m3:  { label: "Cubic metre (m³)", toBase: 1000 },
+        gal: { label: "US gallon (gal)",  toBase: 3.785411784 },
+        qt:  { label: "US quart (qt)",    toBase: 0.946352946 },
+        pt:  { label: "US pint (pt)",     toBase: 0.473176473 },
+        floz:{ label: "US fluid oz",      toBase: 0.0295735295625 }
       }
     }
   };
@@ -216,6 +351,21 @@
     return c + 273.15;
   }
 
+  function convertFuelEconomy(val, from, to) {
+    if (from === to) return val;
+    if (val <= 0) return NaN;
+    // Convert any input to km/L first
+    let kmL = val;
+    if (from === "L100km") kmL = 100 / val;
+    else if (from === "mpgUS") kmL = val * 0.425143707;
+    else if (from === "mpgUK") kmL = val * 0.35400619;
+    // Convert km/L to target
+    if (to === "kmL") return kmL;
+    if (to === "L100km") return 100 / kmL;
+    if (to === "mpgUS") return kmL / 0.425143707;
+    return kmL / 0.35400619;
+  }
+
   function getFormulaText(catKey, from, to) {
     const cat = GCONV_DATA[catKey];
     if (from === to) return `same unit (${from} = ${to})`;
@@ -226,6 +376,16 @@
       if (from === "K" && to === "C") return "K − 273.15 = °C";
       if (from === "F" && to === "K") return "(°F − 32) × 5/9 + 273.15 = K";
       return "(K − 273.15) × 9/5 + 32 = °F";
+    }
+    if (catKey === "fuel_economy") {
+      if (from === "kmL" && to === "L100km") return "divide 100 by the km/L value";
+      if (from === "L100km" && to === "kmL") return "divide 100 by the L/100 km value";
+      if (from === "mpgUS" && to === "L100km") return "divide 235.215 by the US mpg value";
+      if (from === "L100km" && to === "mpgUS") return "divide 235.215 by the L/100 km value";
+      if (from === "mpgUK" && to === "L100km") return "divide 282.481 by the UK mpg value";
+      if (from === "L100km" && to === "mpgUK") return "divide 282.481 by the L/100 km value";
+      const ratio = convertFuelEconomy(1, from, to);
+      return `multiply the fuel economy value by ${cleanNum(ratio)}`;
     }
     const pairKey = `${from.toLowerCase()}_${to.toLowerCase()}`;
     const ratio = EXACT_FACTORS[pairKey] !== undefined
@@ -266,6 +426,8 @@
     let result;
     if (catKey === "temperature") {
       result = convertTemp(rawVal, fromUnit, toUnit);
+    } else if (catKey === "fuel_economy") {
+      result = convertFuelEconomy(rawVal, fromUnit, toUnit);
     } else {
       const pairKey = `${fromUnit.toLowerCase()}_${toUnit.toLowerCase()}`;
       const factor = EXACT_FACTORS[pairKey] !== undefined
@@ -815,9 +977,12 @@
       });
     }
 
-    // Restore persisted values
+    // Restore persisted values (migrate legacy "weight" key -> "mass")
     const saved = loadState();
-    const savedCat = saved.fields && saved.fields["gconv-category"] ? saved.fields["gconv-category"] : "length";
+    let savedCat = saved.fields && saved.fields["gconv-category"] ? saved.fields["gconv-category"] : "length";
+    if (savedCat === "weight") savedCat = "mass";
+    if (saved.fields) saved.fields["gconv-category"] = savedCat;
+    if (!GCONV_DATA[savedCat]) savedCat = "length";
     if ($("gconv-category")) $("gconv-category").value = savedCat;
     populateGconvUnits(
       savedCat,
