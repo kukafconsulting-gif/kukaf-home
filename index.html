@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kukaf Consulting — Science-Backed Intensive Dairy Advisory</title>
   <meta name="description" content="Practical, research-grounded advisory for intensive dairy farming: cow comfort, rumen nutrition, housing design, and herd performance.">
+  <link rel="canonical" href="https://kukaf.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kukaf Consulting — Science-Backed Intensive Dairy Advisory">
+  <meta property="og:description" content="Peer-reviewed ruminant biology, cow comfort standards, and confinement housing benchmarks translated into clear barn-level protocols.">
+  <meta property="og:url" content="https://kukaf.com/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,93 +18,454 @@
 
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header class="site-masthead" role="banner">
     <div class="container masthead-inner">
       <a class="brand-wordmark" href="https://kukaf.com">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Kukaf Consulting</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19c2-7 7-12 14-14-1 7-6 12-14 14Z"></path>
+            <path d="M5 19l7-7"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Kukaf Consulting</span>
+          <span class="brand-sub">Intensive Dairy Advisory</span>
+        </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary Navigation">
+      <div class="masthead-nav-wrap">
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a class="nav-link is-active" href="https://kukaf.com" aria-current="page">Home</a>
+          <a class="nav-link" href="#focus">Advisory</a>
+          <a class="nav-link" href="https://blog.kukaf.com">Blog</a>
+          <a class="nav-link" href="https://blog.kukaf.com/about/">About</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+        <button type="button" class="nav-cta" data-open-inquiry>Request Inquiry</button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
         <a class="nav-link is-active" href="https://kukaf.com" aria-current="page">Home</a>
-        <a class="nav-link" href="https://blog.kukaf.com">Journal</a>
+        <a class="nav-link" href="#focus">Advisory</a>
+        <a class="nav-link" href="https://blog.kukaf.com">Blog</a>
+        <a class="nav-link" href="https://blog.kukaf.com/about/">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <button type="button" class="nav-cta" data-open-inquiry>Request Inquiry</button>
       </nav>
     </div>
   </header>
 
   <main class="site-main" id="main-content">
+    <!-- Hero Section -->
     <section class="hero-section">
-      <div class="container hero-inner">
-        <p class="hero-kicker">Intensive Dairy Advisory</p>
-        <h1 class="hero-title">Science-backed decisions for high-output dairy herds.</h1>
-        <p class="hero-lead">
-          Kukaf Consulting translates peer-reviewed ruminant biology, cow comfort standards, and confinement housing benchmarks into clear field protocols you can apply on the barn floor.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://blog.kukaf.com">Read the Journal</a>
-          <a class="btn btn-secondary" href="#focus">Advisory Focus</a>
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker">Intensive Dairy Advisory</p>
+          <h1 class="hero-title">Science-backed decisions for high-output dairy herds.</h1>
+          <p class="hero-lead">
+            Kukaf Consulting translates peer-reviewed ruminant biology, cow comfort standards, and confinement housing benchmarks into clear field protocols you can apply on the barn floor.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://blog.kukaf.com">Read the Blog</a>
+            <a class="btn btn-secondary" href="#focus">Explore Advisory Focus</a>
+          </div>
+          <div class="hero-meta-note">
+            <span class="hero-meta-item"><span class="hero-meta-dot" aria-hidden="true"></span>Confinement &amp; TMR Systems</span>
+            <span class="hero-meta-item"><span class="hero-meta-dot" aria-hidden="true"></span>100% SI Metric Benchmarks</span>
+          </div>
+        </div>
+
+        <!-- Editorial SVG Data Card: 24-Hour Cow Time Budget -->
+        <aside class="budget-card" aria-label="Lactating Dairy Cow 24-Hour Time Budget Benchmark">
+          <div class="budget-card-head">
+            <div>
+              <p class="budget-card-label">Field Benchmark</p>
+              <h2 class="budget-card-title">24-Hour Cow Time Budget</h2>
+            </div>
+            <span class="budget-pill">Target Model</span>
+          </div>
+
+          <div class="budget-visual">
+            <div class="budget-ring-wrap">
+              <svg viewBox="0 0 160 160" width="164" height="164" role="img" aria-label="Donut chart showing 13 hours lying, 4.5 hours eating, 3 hours milking, 3 hours standing and social, and 0.5 hours drinking">
+                <!-- Circumference for r=62 is 389.56 -->
+                <circle cx="80" cy="80" r="62" fill="none" stroke="#ECE5D8" stroke-width="18"></circle>
+                <!-- Lying & Rumination: 13/24 = 54.2% -> 211.0 -->
+                <circle cx="80" cy="80" r="62" fill="none" stroke="#164E4A" stroke-width="18"
+                  stroke-dasharray="211.0 389.56" stroke-dashoffset="0" transform="rotate(-90 80 80)"></circle>
+                <!-- Eating TMR: 4.5/24 = 18.75% -> 73.0 -->
+                <circle cx="80" cy="80" r="62" fill="none" stroke="#2D7D75" stroke-width="18"
+                  stroke-dasharray="73.0 389.56" stroke-dashoffset="-211.0" transform="rotate(-90 80 80)"></circle>
+                <!-- Milking & Holding: 3/24 = 12.5% -> 48.7 -->
+                <circle cx="80" cy="80" r="62" fill="none" stroke="#A65233" stroke-width="18"
+                  stroke-dasharray="48.7 389.56" stroke-dashoffset="-284.0" transform="rotate(-90 80 80)"></circle>
+                <!-- Standing & Social: 3/24 = 12.5% -> 48.7 -->
+                <circle cx="80" cy="80" r="62" fill="none" stroke="#C89B6E" stroke-width="18"
+                  stroke-dasharray="48.7 389.56" stroke-dashoffset="-332.7" transform="rotate(-90 80 80)"></circle>
+                <!-- Drinking: 0.5/24 = 2.1% -> 8.1 -->
+                <circle cx="80" cy="80" r="62" fill="none" stroke="#6B5E55" stroke-width="18"
+                  stroke-dasharray="8.1 389.56" stroke-dashoffset="-381.4" transform="rotate(-90 80 80)"></circle>
+              </svg>
+              <div class="budget-ring-center">
+                <span class="budget-ring-value">12–14 h</span>
+                <span class="budget-ring-sub">Lying Target</span>
+              </div>
+            </div>
+
+            <ul class="budget-legend">
+              <li>
+                <span class="legend-name"><span class="legend-swatch" style="background:#164E4A;"></span>Lying &amp; resting</span>
+                <span class="legend-val">12–14 h</span>
+              </li>
+              <li>
+                <span class="legend-name"><span class="legend-swatch" style="background:#2D7D75;"></span>Eating TMR</span>
+                <span class="legend-val">3–5 h</span>
+              </li>
+              <li>
+                <span class="legend-name"><span class="legend-swatch" style="background:#A65233;"></span>Milking &amp; parlor</span>
+                <span class="legend-val">2.5–3.5 h</span>
+              </li>
+              <li>
+                <span class="legend-name"><span class="legend-swatch" style="background:#C89B6E;"></span>Standing &amp; social</span>
+                <span class="legend-val">2–3 h</span>
+              </li>
+              <li>
+                <span class="legend-name"><span class="legend-swatch" style="background:#6B5E55;"></span>Drinking water</span>
+                <span class="legend-val">0.5 h</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="budget-card-foot">
+            <span>Yield gain per extra hour of rest</span>
+            <strong>+1.45–1.6 L/cow/day</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SI Metric Benchmark Strip -->
+    <section class="benchmark-strip" aria-label="Key Dairy Advisory Standards">
+      <div class="container">
+        <div class="benchmark-grid">
+          <div class="benchmark-item">
+            <div class="benchmark-value">12–14 h</div>
+            <p class="benchmark-label">Daily Lying Standard</p>
+            <p class="benchmark-sub">Protects udder blood flow, claw integrity, and rumination output.</p>
+          </div>
+          <div class="benchmark-item">
+            <div class="benchmark-value">+1.45–1.6 L</div>
+            <p class="benchmark-label">Milk per Resting Hour</p>
+            <p class="benchmark-sub">Measured daily yield response when standing bottlenecks drop.</p>
+          </div>
+          <div class="benchmark-item">
+            <div class="benchmark-value">100% SI</div>
+            <p class="benchmark-label">Metric Precision</p>
+            <p class="benchmark-sub">All feed, yield, space, and thermal targets reported in kg, L, m, and °C.</p>
+          </div>
+          <div class="benchmark-item">
+            <div class="benchmark-value">Peer-Reviewed</div>
+            <p class="benchmark-label">Evidence Grounded</p>
+            <p class="benchmark-sub">Every protocol anchored to published dairy science and textbook data.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="pillars-section" id="focus">
+    <!-- Advisory Focus Bento Grid -->
+    <section class="pillars-section" id="focus" aria-labelledby="focus-heading">
       <div class="container">
-        <p class="section-label">Core Focus</p>
-        <h2 class="section-heading">Practical guidance grounded in herd data.</h2>
-
-        <div class="pillars-grid">
-          <article class="pillar-card">
-            <span class="pillar-num">01</span>
-            <h3 class="pillar-title">Cow Biology &amp; Comfort</h3>
-            <p class="pillar-copy">
-              Time-budget audits, freestall design, bedding management, and heat-stress controls built to protect 12 to 14 hours of daily lying time.
-            </p>
-          </article>
-
-          <article class="pillar-card">
-            <span class="pillar-num">02</span>
-            <h3 class="pillar-title">Rumen Nutrition &amp; TMR</h3>
-            <p class="pillar-copy">
-              Balanced Total Mixed Ration formulation, dry matter intake monitoring, and bunk management that keep rumen fermentation steady at high yields.
-            </p>
-          </article>
-
-          <article class="pillar-card">
-            <span class="pillar-num">03</span>
-            <h3 class="pillar-title">System Design &amp; Economics</h3>
-            <p class="pillar-copy">
-              Clear comparisons across housing, feed delivery, stocking density, and milking workflows to turn high capital inputs into consistent liters.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="journal-band">
-      <div class="container">
-        <div class="journal-card">
+        <div class="section-header-row">
           <div>
-            <p class="journal-kicker">Field Notes &amp; Guides</p>
-            <h2 class="journal-title">Explore the Kukaf Dairy Journal</h2>
-            <p class="journal-copy">
-              Read technical articles on intensive vs. grazing systems, daily cow time budgets, and ruminant digestive physiology at blog.kukaf.com.
+            <p class="kicker">Core Advisory Pillars</p>
+            <h2 class="section-heading" id="focus-heading">Practical guidance grounded in herd data.</h2>
+          </div>
+          <p class="section-lead">
+            Four interconnected barn domains where small daily bottlenecks compound into major annual milk and culling losses.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Pillar 1: Featured Wide -->
+          <article class="bento-card bento-span-7">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+              </span>
+              <span class="bento-num">01 / COMFORT</span>
+            </div>
+            <div>
+              <h3 class="bento-title">Cow Biology &amp; Comfort Audits</h3>
+              <p class="bento-copy">
+                Full 24-hour time-budget audits, freestall neck-rail and brisket-locator geometry, bedding dryness checks, and heat-stress abatement built to protect 12 to 14 hours of uninterrupted daily lying time.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">Lying Index</span>
+              <span class="bento-tag">Freestall Geometry</span>
+              <span class="bento-tag">THI Abatement</span>
+              <span class="bento-tag">Lameness Prevention</span>
+            </div>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="bento-card bento-card--tint bento-span-5">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18"></path>
+                  <path d="M5 9c2.5 0 4.5-2 7-2s4.5 2 7 2"></path>
+                  <path d="M5 15c2.5 0 4.5-2 7-2s4.5 2 7 2"></path>
+                </svg>
+              </span>
+              <span class="bento-num">02 / NUTRITION</span>
+            </div>
+            <div>
+              <h3 class="bento-title">Rumen Nutrition &amp; TMR</h3>
+              <p class="bento-copy">
+                Balanced Total Mixed Ration formulation, Penn State particle-size consistency, dry matter intake tracking, and bunk push-up schedules that keep rumen pH steady at high milk yields.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">TMR Consistency</span>
+              <span class="bento-tag">Rumen pH</span>
+              <span class="bento-tag">DMI Benchmarks</span>
+            </div>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="bento-card bento-card--tint bento-span-5">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <line x1="9" y1="10" x2="9" y2="20"></line>
+                </svg>
+              </span>
+              <span class="bento-num">03 / SYSTEMS</span>
+            </div>
+            <div>
+              <h3 class="bento-title">Housing &amp; Facility Design</h3>
+              <p class="bento-copy">
+                Barn layout reviews covering stocking density, water-trough linear access, holding-pen flow, and ventilation airspeed so facility infrastructure never caps genetic potential.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">Stocking Density</span>
+              <span class="bento-tag">Ventilation</span>
+              <span class="bento-tag">Parlor Flow</span>
+            </div>
+          </article>
+
+          <!-- Pillar 4: Deep Teal Accent -->
+          <article class="bento-card bento-card--teal bento-span-7">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 17 9 11 13 15 21 7"></polyline>
+                  <polyline points="15 7 21 7 21 13"></polyline>
+                </svg>
+              </span>
+              <span class="bento-num">04 / ECONOMICS</span>
+            </div>
+            <div>
+              <h3 class="bento-title">Herd Economics &amp; Transition Performance</h3>
+              <p class="bento-copy">
+                Objective comparisons across intensive confinement systems, feed conversion efficiency, transition-period disease costs, and capital utilization to turn high inputs into predictable, profitable liters.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">Feed Efficiency</span>
+              <span class="bento-tag">Transition Audits</span>
+              <span class="bento-tag">IOFC Analysis</span>
+              <span class="bento-tag">Replacement Rate</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Blog Preview -->
+    <section class="blog-section" id="blog" aria-labelledby="blog-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="kicker">Technical Publication</p>
+            <h2 class="section-heading" id="blog-heading">Latest from the Kukaf Blog</h2>
+            <p class="section-lead">Peer-reviewed briefings and barn-level benchmarks published at blog.kukaf.com.</p>
+          </div>
+          <a class="blog-all-link" href="https://blog.kukaf.com">
+            <span>Browse all articles</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Pre-rendered fallback cards; automatically refreshed from https://blog.kukaf.com/feed.json -->
+        <div class="blog-grid" id="live-blog-grid" data-feed-url="https://blog.kukaf.com/feed.json">
+          <article class="blog-post-card">
+            <div class="post-card-top">
+              <span class="category-pill">Cow Biology &amp; Comfort</span>
+              <span class="post-read-time">6 min read</span>
+            </div>
+            <h3 class="post-card-title">
+              <a href="https://blog.kukaf.com/dairy-cow-daily-time-budget-lying-time/">The Cow's Daily Time Budget: Why She Needs 12 to 14 Hours of Lying Time Every Day</a>
+            </h3>
+            <p class="post-card-excerpt">
+              Discover the lactating dairy cow's 24-hour time budget, why each extra hour of lying time adds 1.45–1.6 L of milk, and how to eliminate hidden standing bottlenecks.
+            </p>
+            <div class="post-card-footer">
+              <time class="post-card-date" datetime="2026-12-20">December 20, 2026</time>
+              <a class="post-card-read" href="https://blog.kukaf.com/dairy-cow-daily-time-budget-lying-time/">Read &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-post-card">
+            <div class="post-card-top">
+              <span class="category-pill">Cow Biology &amp; Comfort</span>
+              <span class="post-read-time">6 min read</span>
+            </div>
+            <h3 class="post-card-title">
+              <a href="https://blog.kukaf.com/inside-the-ruminant-stomach-four-compartments/">Inside the Ruminant Stomach: What the Rumen, Reticulum, Omasum, and Abomasum Actually Do</a>
+            </h3>
+            <p class="post-card-excerpt">
+              A clear guide to the four chambers of the dairy cow's stomach—rumen, reticulum, omasum, and abomasum—and how microbial fermentation turns fiber into milk.
+            </p>
+            <div class="post-card-footer">
+              <time class="post-card-date" datetime="2026-12-20">December 20, 2026</time>
+              <a class="post-card-read" href="https://blog.kukaf.com/inside-the-ruminant-stomach-four-compartments/">Read &rarr;</a>
+            </div>
+          </article>
+
+          <article class="blog-post-card">
+            <div class="post-card-top">
+              <span class="category-pill">Cow Biology &amp; Comfort</span>
+              <span class="post-read-time">6 min read</span>
+            </div>
+            <h3 class="post-card-title">
+              <a href="https://blog.kukaf.com/intensive-dairy-farming-vs-grazing-systems/">What Is Intensive Dairy Farming, and How Does It Differ from Grazing Systems?</a>
+            </h3>
+            <p class="post-card-excerpt">
+              Learn how intensive zero-grazing TMR dairy systems differ from pasture-based grazing farms in housing, dry matter intake, milk yield, and cost structure.
+            </p>
+            <div class="post-card-footer">
+              <time class="post-card-date" datetime="2026-12-20">December 20, 2026</time>
+              <a class="post-card-read" href="https://blog.kukaf.com/intensive-dairy-farming-vs-grazing-systems/">Read &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Advisory Inquiry Band -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <p class="kicker">Advisory Inquiries</p>
+            <h2 class="contact-title" id="contact-heading">Discuss your herd's next bottleneck.</h2>
+            <p class="contact-copy">
+              Whether you are evaluating cow comfort metrics, troubleshooting TMR consistency, or benchmarking transition herd performance, share your barn parameters for a direct, science-backed perspective.
             </p>
           </div>
-          <a class="btn btn-light" href="https://blog.kukaf.com">Open Journal</a>
+          <div class="contact-actions-col">
+            <button type="button" class="btn btn-light" data-open-inquiry>Start an Advisory Inquiry</button>
+            <div class="contact-email-box">
+              <span id="advisory-email-text">advisory@kukaf.com</span>
+              <button type="button" class="copy-email-btn" id="copy-email-btn" data-email="advisory@kukaf.com">Copy</button>
+            </div>
+            <p class="contact-note">Direct inquiries for commercial dairy farms, nutritionists, and veterinary teams.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Accessible Inquiry Modal -->
+  <dialog class="inquiry-dialog" id="inquiry-dialog" aria-labelledby="inquiry-modal-title">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="inquiry-modal-title">Advisory Inquiry</h2>
+        <p class="modal-subtitle">Prepare a structured inquiry email with your herd context.</p>
+      </div>
+      <button type="button" class="modal-close" id="inquiry-close-btn" aria-label="Close inquiry dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form id="inquiry-form" data-recipient="advisory@kukaf.com">
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="inq-name">Your Name</label>
+            <input class="form-input" id="inq-name" name="name" type="text" placeholder="e.g., Dr. Patel or Farm Manager" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="inq-herd">Milking Herd Size</label>
+            <input class="form-input" id="inq-herd" name="herd" type="text" placeholder="e.g., 350 lactating cows">
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label" for="inq-focus">Primary Focus Area</label>
+            <select class="form-select" id="inq-focus" name="focus">
+              <option value="Cow Comfort & Lying Time Audit">Cow Comfort &amp; Lying Time Audit</option>
+              <option value="Rumen Nutrition & TMR Evaluation">Rumen Nutrition &amp; TMR Evaluation</option>
+              <option value="Housing & Facility Design">Housing &amp; Facility Design</option>
+              <option value="Herd Economics & Transition Performance">Herd Economics &amp; Transition Performance</option>
+              <option value="General Technical Inquiry">General Technical Inquiry</option>
+            </select>
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label" for="inq-notes">Barn Parameters or Key Question</label>
+            <textarea class="form-textarea" id="inq-notes" name="notes" placeholder="Share current average milk yield (L/cow/day), housing type, or specific bottleneck..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <p class="modal-hint">Opens your email client addressed to <span class="mono-num">advisory@kukaf.com</span>.</p>
+          <button type="submit" class="btn btn-primary">Compose Email &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
-      <p class="footer-copy">&copy; 2026 Kukaf Consulting &middot; Intensive Dairy Farming Advisory</p>
-      <div class="footer-links">
-        <a href="https://kukaf.com">Home</a>
-        <a href="https://blog.kukaf.com">Journal</a>
+      <div class="footer-brand">
+        <p class="footer-copy">&copy; 2026 Kukaf Dairy Consulting</p>
+        <p class="footer-sub">Science-Backed Intensive Dairy Advisory</p>
       </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="https://kukaf.com">Home</a>
+        <a href="#focus">Advisory</a>
+        <a href="https://blog.kukaf.com">Blog</a>
+        <a href="https://blog.kukaf.com/about/">About</a>
+        <a href="https://blog.kukaf.com/contact/">Contact</a>
+      </nav>
+
+      <span class="footer-badge">100% SI Metric Standards</span>
     </div>
   </footer>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
