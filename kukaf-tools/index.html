@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -167,7 +167,14 @@
                     <label class="sr-only" for="gconv-left-val">Left value</label>
                     <input type="number" id="gconv-left-val" class="gconv-input" step="any" value="1" data-persist>
                     <label class="sr-only" for="gconv-left-unit">Left unit</label>
-                    <select id="gconv-left-unit" class="gconv-unit-select" data-persist></select>
+                    <select id="gconv-left-unit" class="gconv-unit-select" data-persist>
+                      <option value="m" selected>Metre (m)</option>
+                      <option value="cm">Centimetre (cm)</option>
+                      <option value="mm">Millimetre (mm)</option>
+                      <option value="km">Kilometre (km)</option>
+                      <option value="in">Inch (in)</option>
+                      <option value="ft">Foot (ft)</option>
+                    </select>
                   </div>
 
                   <div class="gconv-eq" aria-hidden="true">=</div>
@@ -176,7 +183,14 @@
                     <label class="sr-only" for="gconv-right-val">Right value</label>
                     <input type="number" id="gconv-right-val" class="gconv-input" step="any" value="100" data-persist>
                     <label class="sr-only" for="gconv-right-unit">Right unit</label>
-                    <select id="gconv-right-unit" class="gconv-unit-select" data-persist></select>
+                    <select id="gconv-right-unit" class="gconv-unit-select" data-persist>
+                      <option value="m">Metre (m)</option>
+                      <option value="cm" selected>Centimetre (cm)</option>
+                      <option value="mm">Millimetre (mm)</option>
+                      <option value="km">Kilometre (km)</option>
+                      <option value="in">Inch (in)</option>
+                      <option value="ft">Foot (ft)</option>
+                    </select>
                   </div>
                 </div>
 
@@ -1277,7 +1291,7 @@
 
   <div class="tk-toast" id="tk-toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/js/main.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="../assets/js/main.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
