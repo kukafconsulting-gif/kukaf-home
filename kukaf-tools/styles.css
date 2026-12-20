@@ -533,7 +533,8 @@
   padding: 0.85rem 0.95rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
+  height: 100%;
 }
 
 .result-box--primary {
@@ -547,6 +548,10 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: flex;
+  align-items: flex-end;
 }
 
 .result-value {
