@@ -293,12 +293,15 @@
   grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 0.85rem;
   margin-bottom: 1rem;
+  align-items: end;
 }
 
 .tk-field {
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   gap: 0.28rem;
+  height: 100%;
 }
 
 .tk-field label {
@@ -306,6 +309,7 @@
   font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.25;
+  margin-bottom: auto;
 }
 
 .tk-unit {
