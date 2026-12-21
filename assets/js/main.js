@@ -80,7 +80,7 @@
       var focus = (document.getElementById("inq-focus") || {}).value || "General Technical Inquiry";
       var notes = (document.getElementById("inq-notes") || {}).value || "";
 
-      var subject = "[Kukaf Advisory] " + focus + (name ? " — " + name.trim() : "");
+      var subject = "[Kukaf Advisory] " + focus + (name ? ": " + name.trim() : "");
       var bodyLines = [
         "Name: " + name.trim(),
         "Milking Herd Size: " + herd.trim(),
@@ -156,15 +156,19 @@
       .replace(/"/g, "&quot;");
   }
 
+  function stripPrefix(str) {
+    return String(str || "").replace(/^\s*\d+\s*-\s*/, "");
+  }
+
   function renderBlogCards(container, posts) {
     var html = posts
       .map(function (post) {
         var readLabel = post.read_time ? post.read_time + " min read" : "";
-        var category = post.category || "Technical Briefing";
+        var category = stripPrefix(post.category || "Field Note");
         return (
           '<article class="blog-post-card">' +
           '<div class="post-card-top">' +
-          '<span class="category-pill">' + escapeHtml(category) + "</span>" +
+          '<span class="category-label">' + escapeHtml(category) + "</span>" +
           (readLabel ? '<span class="post-read-time">' + escapeHtml(readLabel) + "</span>" : "") +
           "</div>" +
           '<h3 class="post-card-title">' +
@@ -172,9 +176,6 @@
           "</h3>" +
           '<p class="post-card-excerpt">' + escapeHtml(post.excerpt) + "</p>" +
           '<div class="post-card-footer">' +
-          '<time class="post-card-date"' +
-          (post.date_iso ? ' datetime="' + escapeHtml(post.date_iso) + '"' : "") +
-          ">" + escapeHtml(post.date) + "</time>" +
           '<a class="post-card-read" href="' + escapeHtml(post.url) + '">Read &rarr;</a>' +
           "</div>" +
           "</article>"
