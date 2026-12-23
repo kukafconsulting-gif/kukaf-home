@@ -47,7 +47,7 @@
           <a class="nav-link" href="https://blog.kukaf.com/about/">About</a>
           <a class="nav-link" href="https://blog.kukaf.com/contact/">Contact</a>
         </nav>
-        <a class="nav-cta" href="https://kukaf.com/#contact">Book a Consult</a>
+        <button type="button" class="nav-cta" data-open-inquiry>Book a Consult</button>
       </div>
 
       <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -66,7 +66,7 @@
         <a class="nav-link" href="https://blog.kukaf.com/">Blog</a>
         <a class="nav-link" href="https://blog.kukaf.com/about/">About</a>
         <a class="nav-link" href="https://blog.kukaf.com/contact/">Contact</a>
-        <a class="nav-cta" href="https://kukaf.com/#contact">Book a Consult</a>
+        <button type="button" class="nav-cta" data-open-inquiry>Book a Consult</button>
       </nav>
     </div>
   </header>
@@ -1265,9 +1265,34 @@
     </div>
   </footer>
 
+  <!-- Accessible Contact Notice Modal -->
+  <dialog class="inquiry-dialog" id="inquiry-dialog" aria-labelledby="inquiry-modal-title">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="inquiry-modal-title">Contact Information Coming Soon</h2>
+        <p class="modal-subtitle">Apologies for the inconvenience</p>
+      </div>
+      <button type="button" class="modal-close" id="inquiry-close-btn" aria-label="Close notice dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-message">
+        Thank you for your interest in Kukaf Dairy Consulting. Our direct contact email and consultation booking details are not yet active. We apologize for the inconvenience, and contact information will be updated here soon.
+      </p>
+      <div class="modal-actions modal-actions--end">
+        <button type="button" class="btn btn-primary" data-close-inquiry>Got it</button>
+      </div>
+    </div>
+  </dialog>
+
   <div class="tk-toast" id="tk-toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/js/main.js?v=7" defer></script>
+  <script src="../assets/js/main.js?v=8" defer></script>
   <script src="app.js?v=7" defer></script>
 </body>
 </html>

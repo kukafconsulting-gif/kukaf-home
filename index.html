@@ -45,7 +45,7 @@
           <a class="nav-link" href="https://blog.kukaf.com/about/">About</a>
           <a class="nav-link" href="https://blog.kukaf.com/contact/">Contact</a>
         </nav>
-        <a class="nav-cta" href="https://kukaf.com/#contact">Book a Consult</a>
+        <button type="button" class="nav-cta" data-open-inquiry>Book a Consult</button>
       </div>
 
       <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -64,7 +64,7 @@
         <a class="nav-link" href="https://blog.kukaf.com/">Blog</a>
         <a class="nav-link" href="https://blog.kukaf.com/about/">About</a>
         <a class="nav-link" href="https://blog.kukaf.com/contact/">Contact</a>
-        <a class="nav-cta" href="https://kukaf.com/#contact">Book a Consult</a>
+        <button type="button" class="nav-cta" data-open-inquiry>Book a Consult</button>
       </nav>
     </div>
   </header>
@@ -383,10 +383,6 @@
           </div>
           <div class="contact-actions-col">
             <button type="button" class="btn btn-light" data-open-inquiry>Book a Consult</button>
-            <div class="contact-email-box">
-              <span id="advisory-email-text">advisory@kukaf.com</span>
-              <button type="button" class="copy-email-btn" id="copy-email-btn" data-email="advisory@kukaf.com">Copy</button>
-            </div>
             <p class="contact-note">Direct inquiries for commercial dairy farms, nutritionists, and veterinary teams.</p>
           </div>
         </div>
@@ -394,14 +390,14 @@
     </section>
   </main>
 
-  <!-- Accessible Inquiry Modal -->
+  <!-- Accessible Contact Notice Modal -->
   <dialog class="inquiry-dialog" id="inquiry-dialog" aria-labelledby="inquiry-modal-title">
     <div class="modal-header">
       <div>
-        <h2 class="modal-title" id="inquiry-modal-title">Advisory Inquiry</h2>
-        <p class="modal-subtitle">Prepare a structured inquiry email with your herd context.</p>
+        <h2 class="modal-title" id="inquiry-modal-title">Contact Information Coming Soon</h2>
+        <p class="modal-subtitle">Apologies for the inconvenience</p>
       </div>
-      <button type="button" class="modal-close" id="inquiry-close-btn" aria-label="Close inquiry dialog">
+      <button type="button" class="modal-close" id="inquiry-close-btn" aria-label="Close notice dialog">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -410,37 +406,12 @@
     </div>
 
     <div class="modal-body">
-      <form id="inquiry-form" data-recipient="advisory@kukaf.com">
-        <div class="form-grid">
-          <div class="form-field">
-            <label class="form-label" for="inq-name">Your Name</label>
-            <input class="form-input" id="inq-name" name="name" type="text" placeholder="e.g., Dr. Patel or Farm Manager" required>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="inq-herd">Milking Herd Size</label>
-            <input class="form-input" id="inq-herd" name="herd" type="text" placeholder="e.g., 350 lactating cows">
-          </div>
-          <div class="form-field form-field--full">
-            <label class="form-label" for="inq-focus">Primary Focus Area</label>
-            <select class="form-select" id="inq-focus" name="focus">
-              <option value="Cow Comfort & Lying Time Audit">Cow Comfort &amp; Lying Time Audit</option>
-              <option value="Rumen Nutrition & TMR Evaluation">Rumen Nutrition &amp; TMR Evaluation</option>
-              <option value="Housing & Facility Design">Housing &amp; Facility Design</option>
-              <option value="Herd Economics & Transition Performance">Herd Economics &amp; Transition Performance</option>
-              <option value="General Technical Inquiry">General Technical Inquiry</option>
-            </select>
-          </div>
-          <div class="form-field form-field--full">
-            <label class="form-label" for="inq-notes">Barn Parameters or Key Question</label>
-            <textarea class="form-textarea" id="inq-notes" name="notes" placeholder="Share current average milk yield (L/cow/day), housing type, or specific bottleneck..."></textarea>
-          </div>
-        </div>
-
-        <div class="modal-actions">
-          <p class="modal-hint">Opens your email client addressed to <span class="mono-num">advisory@kukaf.com</span>.</p>
-          <button type="submit" class="btn btn-primary">Compose Email &rarr;</button>
-        </div>
-      </form>
+      <p class="modal-message">
+        Thank you for your interest in Kukaf Dairy Consulting. Our direct contact email and consultation booking details are not yet active. We apologize for the inconvenience, and contact information will be updated here soon.
+      </p>
+      <div class="modal-actions modal-actions--end">
+        <button type="button" class="btn btn-primary" data-close-inquiry>Got it</button>
+      </div>
     </div>
   </dialog>
 

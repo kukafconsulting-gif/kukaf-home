@@ -33,11 +33,11 @@
     });
   }
 
-  /* 2. Accessible Advisory Inquiry Modal & Email Copy */
+  /* 2. Accessible Contact Notice Modal */
   var dialog = document.getElementById("inquiry-dialog");
   var closeBtn = document.getElementById("inquiry-close-btn");
-  var inquiryForm = document.getElementById("inquiry-form");
   var openButtons = document.querySelectorAll("[data-open-inquiry]");
+  var closeButtons = document.querySelectorAll("[data-close-inquiry]");
 
   function openInquiry() {
     if (!dialog) return;
@@ -61,6 +61,10 @@
     btn.addEventListener("click", openInquiry);
   });
 
+  closeButtons.forEach(function (btn) {
+    btn.addEventListener("click", closeInquiry);
+  });
+
   if (closeBtn) {
     closeBtn.addEventListener("click", closeInquiry);
   }
@@ -68,54 +72,6 @@
   if (dialog) {
     dialog.addEventListener("click", function (e) {
       if (e.target === dialog) closeInquiry();
-    });
-  }
-
-  if (inquiryForm) {
-    inquiryForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var recipient = inquiryForm.getAttribute("data-recipient") || "advisory@kukaf.com";
-      var name = (document.getElementById("inq-name") || {}).value || "";
-      var herd = (document.getElementById("inq-herd") || {}).value || "Not specified";
-      var focus = (document.getElementById("inq-focus") || {}).value || "General Technical Inquiry";
-      var notes = (document.getElementById("inq-notes") || {}).value || "";
-
-      var subject = "[Kukaf Advisory] " + focus + (name ? ": " + name.trim() : "");
-      var bodyLines = [
-        "Name: " + name.trim(),
-        "Milking Herd Size: " + herd.trim(),
-        "Focus Area: " + focus,
-        "",
-        "Barn Parameters / Question:",
-        notes.trim() || "(Add details here)"
-      ];
-
-      var mailtoUrl =
-        "mailto:" +
-        encodeURIComponent(recipient) +
-        "?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(bodyLines.join("\n"));
-
-      window.location.href = mailtoUrl;
-      closeInquiry();
-    });
-  }
-
-  var copyBtn = document.getElementById("copy-email-btn");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      var email = copyBtn.getAttribute("data-email") || "advisory@kukaf.com";
-      var original = copyBtn.textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(function () {
-          copyBtn.textContent = "Copied";
-          setTimeout(function () {
-            copyBtn.textContent = original;
-          }, 1800);
-        });
-      }
     });
   }
 
